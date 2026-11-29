@@ -1,0 +1,11 @@
+# L1 HashMap Internals: module, duration (s), voice (lead-in silence added)
+l1_ch00_hook 32.92 ../vo/l1_ch00_lf.mp3
+l1_ch01_fast 33.69 ../vo/l1_ch01_lf.mp3
+l1_ch02_bucket 57.7 ../vo/l1_ch02_lf.mp3
+l1_ch03_put 42.08 ../vo/l1_ch03_lf.mp3
+l1_ch04_collide 56.31 ../vo/l1_ch04_lf.mp3
+l1_ch05_resize 46.87 ../vo/l1_ch05_lf.mp3
+l1_ch06_treeify 54.51 ../vo/l1_ch06_lf.mp3
+l1_ch07_traps 56.2 ../vo/l1_ch07_lf.mp3
+l1_ch08_interview 40.92 ../vo/l1_ch08_lf.mp3
+l1_ch09_rule 26.05 ../vo/l1_ch09_lf.mp3

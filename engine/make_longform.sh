@@ -12,7 +12,7 @@ cd "$(dirname "$0")"
 while read -r MOD DUR VO; do
   [[ -z "${MOD:-}" || "$MOD" == \#* ]] && continue
   echo "== $MOD ($DUR s)"
-  ./make_episode.sh "$MOD" "$DUR" "$VO" "lf_$MOD.mp4"
+  ./make_episode.sh "$MOD" "$DUR" "$VO" "lf_$MOD.mp4" < /dev/null   # ffmpeg must not eat the list
   echo "file 'lf_$MOD.mp4'" >> longform_parts.txt
 done < "$LIST"
 ffmpeg -v error -y -f concat -safe 0 -i longform_parts.txt -c copy -movflags +faststart "$OUT"

@@ -3,3 +3,5 @@ __pycache__/
 *.raw
 sfx_*.wav
 parts.txt
+engine/lf_*.mp4
+vo/*_lf.mp3

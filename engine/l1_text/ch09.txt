@@ -1,0 +1,1 @@
+So here's the rule. hashCode picks the bucket. equals picks the key. Collisions form a chain. Too many entries, and it resizes. A long chain in a big table becomes a tree. If this helped, subscribe, and send it to the friend who's preparing for interviews. Next deep dive: Java concurrency, from zero.

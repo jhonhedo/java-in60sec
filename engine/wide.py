@@ -186,12 +186,12 @@ def console_panel(c, t, rows, a=1.0, run_at=None):
         tri = skia.Path(); tri.moveTo(x, y - 9); tri.lineTo(x + 15, y); tri.lineTo(x, y + 9); tri.close()
         c.drawPath(tri, P(TRUEC, a * pr))
         text(c, 'java Main', x + 26, y + 8, F(MONO_R, 22), TRUEC, a * pr)
-    y = CONS_R[1] + 112
+    y = CONS_R[1] + 98
     for tm, parts in rows:
         if t < tm: continue
         pa = eout(prog(t, tm, tm + 0.25))
-        rich(c, parts, CONS_R[0] + 40 - 18 * (1 - pa), y, F(MONO_B, 34), a * pa)
-        y += 58
+        rich(c, parts, CONS_R[0] + 40 - 18 * (1 - pa), y, F(MONO_B, 31), a * pa)
+        y += 48
 
 def caption(c, t, caps):
     """caps = [(start, end, [(text, colour), ...]), ...]; one pill at the bottom."""
@@ -246,6 +246,57 @@ def rule_card(c, t, lines, rng):
     for i, parts in enumerate(lines):
         la = a * eout(prog(t, rng[0] + 0.5 + 0.45 * i, rng[0] + 0.9 + 0.45 * i))
         rich(c, parts, W / 2, 390 + i * 100, F(INTER_B, 50), la, 'c')
+
+
+# ---------- long-form helpers ----------
+import json as _json
+class Words:
+    """Om's word timings for a chapter (from align_json.py), shifted by `lead` seconds.
+    w('bucket', 2) = start of the 2nd 'bucket'; w('bucket', after=12) = first 'bucket' after 12 s."""
+    def __init__(self, path, lead=0.0):
+        here = os.path.dirname(os.path.abspath(__file__))
+        self.ws = _json.load(open(os.path.join(here, path))); self.lead = lead
+        self.end = self.ws[-1][2] + lead
+    def __call__(self, word, n=1, after=0.0, end=False):
+        k = 0
+        for wd, a, b in self.ws:
+            if wd == word and a + self.lead >= after:
+                k += 1
+                if k == n: return (b if end else a) + self.lead
+        raise KeyError(f'{word} #{n} after {after}')
+
+def check(c, x, y, s, col, a=1.0, w=6):
+    p = skia.Path(); p.moveTo(x - s * 0.5, y); p.lineTo(x - s * 0.12, y + s * 0.38); p.lineTo(x + s * 0.55, y - s * 0.42)
+    c.drawPath(p, P(col, a, stroke=w))
+
+def cross(c, x, y, s, col, a=1.0, w=6):
+    c.drawLine(x - s * 0.4, y - s * 0.4, x + s * 0.4, y + s * 0.4, P(col, a, stroke=w))
+    c.drawLine(x + s * 0.4, y - s * 0.4, x - s * 0.4, y + s * 0.4, P(col, a, stroke=w))
+
+def node_card(c, x, y, key, val, col, a=1.0, w=210, h=86, hash_txt=None, next_glow=0.0, dim=False):
+    """HashMap.Node as a card: key : value, with a small 'next' slot on the right. (x, y) = top-left."""
+    if a <= 0: return
+    aa = a * (0.4 if dim else 1.0)
+    rrect(c, x, y, x + w, y + h, 14, P(PANEL, aa)); rrect(c, x, y, x + w, y + h, 14, P(col, aa, stroke=3))
+    text(c, key, x + 16, y + 38, F(MONO_B, 28), col, aa)
+    text(c, '= ' + str(val), x + 16, y + 72, F(MONO_R, 24), TXT, aa)
+    nx = x + w - 46
+    rrect(c, nx, y + 14, nx + 32, y + h - 14, 8, P(STACK, (0.15 + 0.6 * next_glow) * aa))
+    rrect(c, nx, y + 14, nx + 32, y + h - 14, 8, P(STACK, aa, stroke=2))
+    if hash_txt: text(c, hash_txt, x + w / 2, y - 12, F(MONO_R, 20), MUTED, aa, 'c')
+
+def bits_row(c, x, y, bits, col, a=1.0, cell=24, hi=None, hi_col=STACK, label=None):
+    """Draw a binary string as small cells; hi = set of indexes (from the right, 0 = lowest bit)."""
+    n = len(bits)
+    for i, b in enumerate(bits):
+        r = n - 1 - i; on = hi is not None and r in hi
+        l = x + i * cell
+        if on: rrect(c, l + 1, y - 26, l + cell - 1, y + 8, 5, P(hi_col, 0.25 * a))
+        text(c, b, l + cell / 2, y, F(MONO_B, 24), hi_col if on else col, a * (1 if b == '1' else 0.55), 'c')
+    if label: text(c, label, x - 16, y, F(MONO_R, 22), MUTED, a, 'r')
+
+def eyebrow(c, s, x, y, col, a=1.0):
+    text(c, s, x, y, F(MONO_B, 26), col, a)
 
 # ---------- timing (same WARP scheme as the reels) ----------
 WARP = [(0, 0), (1, 1)]

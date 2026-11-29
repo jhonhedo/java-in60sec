@@ -1,20 +1,21 @@
 """Long-form L1 HashMap Internals, chapter 0: Hook (16:9).
-Timeline below is a first estimate (identity WARP). After Om's ch00 MP3 is in, run
-align.py on it + l1_ch00_hook.txt and replace WARP with real anchors, as for the reels.
+Beats are keyed to Om's word times (l1_text/ch00.json from align_json.py).
 Every number shown is real: "Aa".hashCode() and "BB".hashCode() are both 2112 on JDK 21.
 """
 from wide import *
 
-DUR = 35.0
-BEAT = (16.0, 33.0)
+w = Words('l1_text/ch00.json', 0.0)
+DUR = round(w.end + 1.0, 2)
+BEAT = (w('by'), DUR - 1)
 
+_ev = [lerp(w('every'), w('trees'), i / 6) for i in range(7)]
 T = dict(
-    chipA=1.0, chipB=3.2,
-    l1=(5.0, 6.4), l2=(6.6, 8.0), run=8.4, out1=8.8, out2=9.3,
-    merge=(9.6, 10.6), slam=10.6,
-    bk=(12.0, 12.8), drop=(13.4, 14.6), q=14.8,
-    title=(16.0, 29.0), items=[19.0, 20.2, 21.4, 22.6, 23.8, 25.0, 26.2],
-    badge=(29.4, 34.6),
+    chipA=w('capital'), chipB=w('capital', 2),
+    l1=(w('ask'), w('hashcode')), l2=(w('hashcode'), w('same')), run=w('same') - 0.2, out1=w('number'), out2=w('two', 2),
+    merge=(w('two', 2), w('twelve')), slam=w('twelve'),
+    bk=(w('how'), w('how') + 0.8), drop=(w('apart'), w('apart') + 1.0), q=w('apart') + 1.0,
+    title=(w('by'), w('everything') - 0.2), items=_ev,
+    badge=(w('everything'), DUR - 0.2),
 )
 
 SFX = []
@@ -33,11 +34,11 @@ SFX += [(T['chipA'], 'pop'), (T['chipB'], 'pop2'), (T['run'], 'tick'), (T['out1'
 SFX += [(x, 'tick') for x in T['items']]
 
 CAPS = [
-    (0.6, 4.8, [('Two ', TXT), ('different', POOL), (' keys', TXT)]),
-    (5.0, 9.4, [('Ask Java for their ', TXT), ('hashCode()', FN)]),
-    (9.5, 11.8, [('Same number. ', TXT), ('2112', STACK), ('. Both.', TXT)]),
-    (12.0, 15.8, [('So how does HashMap ', TXT), ('keep them apart', FALSEC), ('?', TXT)]),
-    (29.4, 34.6, [('Every output: a real run on ', TXT), ('OpenJDK 21', TRUEC)]),
+    (0.2, w('ask') - 0.1, [('Two ', TXT), ('different', POOL), (' keys', TXT)]),
+    (w('ask'), w('two', 2) - 0.1, [('Ask Java for their ', TXT), ('hashCode()', FN)]),
+    (w('two', 2), w('so') - 0.1, [('Same number. ', TXT), ('2112', STACK), ('. Both.', TXT)]),
+    (w('so'), w('by') - 0.3, [('So how does HashMap ', TXT), ('keep them apart', FALSEC), ('?', TXT)]),
+    (w('everything'), DUR - 0.2, [('Every output: a real run on ', TXT), ('OpenJDK 21', TRUEC)]),
 ]
 
 CHAPTERS = ['Why HashMap is fast', 'From key to bucket', 'What put() really does', 'Collisions',
