@@ -1,0 +1,4 @@
+Reassign.java:5: error: cannot assign a value to final variable names
+        names = new ArrayList<>();
+        ^
+1 error

@@ -1,0 +1,7 @@
+This loop looks harmless. Fifty thousand times, add a number to a string.
+Run it. One full second!
+Here's why. Strings are immutable. So every plus equals builds a brand new String, and copies everything so far.
+Fifty thousand new Strings. Almost six billion characters copied.
+The fix: a StringBuilder. It appends into one growing buffer.
+Run it again. Five milliseconds! About two hundred times faster.
+One plus between a few strings is fine. But in a loop, use StringBuilder. Follow for more Java in sixty seconds!

@@ -1,22 +1,27 @@
 # Java.in60sec — Episode Log
 
+**Shorts style (from Ep 13):** Look 2 — one colour per step, eyebrow + two-tone headline + one card, isometric scene. All text between y=250 and y=1560 (1080×1920), lower-right kept clear of Instagram's icons. Technical scripts (no story-led scripts). Build: `engine/shorts/make.sh <module> <duration> <voice.mp3> <out.mp4>`.
+
 | # | Topic | Length | Engine module | Video file | Status |
 |---|-------|--------|---------------|------------|--------|
 | 1 | String Pool: `==` vs `.equals()` | 50 s | `anim.py` | java_string_pool_om.mp4 | Ready |
 | 2 | HashMap internals | 53 s | `hm.py` | java_hashmap_om.mp4 | Ready |
 | 3 | ArrayList vs LinkedList | 36 s | `al.py` | java_arraylist_vs_linkedlist_om.mp4 | Ready |
+| 4–6 | (made outside this repo — details not recorded yet) | | | | Posted |
+| 7 | ConcurrentHashMap vs synchronizedMap | 38.6 s | `engine/shorts/ep07_chm.py` | episodes/ep07_concurrenthashmap/reel.mp4 | Ready (Ep 1–3 look) |
+| 8 | Integer cache: why 127 == 127 but 128 != 128 | 48.6 s | `engine/shorts/ep08_cache.py` | episodes/ep08_integer_cache/reel.mp4 | Ready (Ep 1–3 look) |
+| 9 | StringBuilder vs + in a loop | 35.5 s | `engine/shorts/ep09_concat.py` | episodes/ep09_stringbuilder/reel.mp4 | Ready (Ep 1–3 look) |
+| 10 | Race condition on count++ | 49.1 s | `engine/shorts/ep10_race.py` | episodes/ep10_race_condition/reel.mp4 | Ready (Ep 1–3 look, story-led script (trial)) |
+| 11 | volatile: visibility | 44.5 s | `engine/shorts/ep11_volatile.py` | episodes/ep11_volatile/reel.mp4 | Ready (Ep 1–3 look) |
+| 12 | final vs immutable | 43.0 s | `engine/shorts/ep12_final.py` | episodes/ep12_final_vs_immutable/reel.mp4 | Ready (Ep 1–3 look) |
+| 13 | Stack vs Heap: where variables live | 47.2 s | `engine/shorts/ep13_stackheap.py` | episodes/ep13_stack_vs_heap/reel.mp4 | Ready (Look 2 (step colours, safe margins)) |
+| 14 | Garbage Collection: young and old generation | 43.4 s | `engine/shorts/ep14_gc.py` | episodes/ep14_garbage_collection/reel.mp4 | Ready (Look 2 (step colours, safe margins)) |
 
 ## Topic backlog
-- `final` vs immutable
-- How Garbage Collection works (young/old gen)
-- `equals()` & `hashCode()` contract — what breaks if you override only one
 - Why `String` is immutable
 - `static` explained with memory
 - Checked vs unchecked exceptions
-- Stack vs Heap: where variables live
-- `StringBuilder` vs `+` in a loop
 - Java Streams: lazy evaluation
-- Threads: race condition on `count++`
 
 ---
 
@@ -123,6 +128,300 @@ Let's settle it 👇
 ➡️ Follow @java.in60sec for more
 
 #java #arraylist #linkedlist #javaprogramming #datastructures #collections #javainterview #coding #programming #learnjava #javadeveloper #softwareengineer #dsa #techreels #codingreels
+```
+
+## Ep 7 — ConcurrentHashMap vs synchronizedMap
+- **Look:** Ep 1–3 look · **Length:** 38.6 s · **Module:** `engine/shorts/ep07_chm.py`
+- **Files:** `episodes/ep07_concurrenthashmap/` (reel.mp4, voice.mp3, script.txt, caption.md, code/)
+- Real data (VerifyLocks.java, JDK 21, bucket 11 held 600 ms): synchronizedMap put into free bucket 5 waited 601 ms; ConcurrentHashMap 0 ms; get() 0 ms. First made as a Miniature 3D reel, then re-rendered in the Ep 1–3 look (this is the version kept).
+
+**Script (Om, eleven_v4):**
+Three threads. One shared map. Who has to wait?
+With Collections dot synchronizedMap, every call locks the whole map. Thread two is writing to bucket eleven. So thread one and thread three just wait. Even thread one, whose bucket is free. One at a time.
+Now, ConcurrentHashMap. It only locks the bucket it writes to. Thread one and thread two write at the same time.
+Thread three wants bucket eleven too. So it waits, but only for that bucket.
+And get never takes a lock. Not even on a locked bucket.
+One lock for everything, versus one lock per bucket. Follow for more Java in sixty seconds!
+
+**Caption:**
+```
+Your thread waited 600 ms… for a bucket it never touched 👀
+
+Two thread-safe maps. Very different locks 👇
+
+🔸 Collections.synchronizedMap → ONE lock for the whole map. Every put and get waits.
+🔸 ConcurrentHashMap → locks only the bucket being written. Different buckets write at the same time.
+🔸 get() never takes a lock, not even on a busy bucket.
+
+✅ One lock for everything vs one lock per bucket. For shared maps under load, reach for ConcurrentHashMap.
+
+💬 Where do you still see synchronizedMap in your codebase?
+📌 Save this for your next Java interview
+➡️ Follow @java.in60sec for Java in 60 seconds
+
+(Timings measured on JDK 21 while one bucket was held for 600 ms.)
+🎙️ Voice: ElevenLabs
+
+#java #javaprogramming #javadeveloper #coding #programming #learnjava #javainterview #softwareengineer #concurrency #multithreading #concurrenthashmap #techreels #codingreels
+```
+
+## Ep 8 — Integer cache: why 127 == 127 but 128 != 128
+- **Look:** Ep 1–3 look · **Length:** 48.6 s · **Module:** `engine/shorts/ep08_cache.py`
+- **Files:** `episodes/ep08_integer_cache/` (reel.mp4, voice.mp3, script.txt, caption.md, code/)
+- Real data: IntegerCache.java prints true / false; Identities.java shows a = b = Integer@659e0bfd, c = @2a139a55, d = @15db9742. The two sentences with "valueOf" were re-voiced (spelled "value of") and spliced in at 12–21 s because Om mispronounced it.
+
+**Script (Om, eleven_v4):**
+Will both of these print true? Integer one twenty seven, double equals, one twenty seven. And one twenty eight, double equals, one twenty eight.
+Run it. True then false!
+Here's why. Autoboxing turns every Integer into a call to Integer dot valueOf.
+And valueOf keeps a cache from minus one twenty eight to one twenty seven. Inside that range, you get the same cached object. Outside it, a brand new Integer, every time.
+So a and b are one object. But c and d are two different objects. And double equals compares references, not values.
+The fix? Compare values with dot equals. Now both print true.
+Double equals checks the same object. Dot equals checks the same value. Follow for more Java in sixty seconds!
+
+**Caption:**
+```
+127 == 127 is true. 128 == 128 is false 🤯
+
+Same code, different answer. Here's why 👇
+
+🔸 Autoboxing calls Integer.valueOf()
+🔸 valueOf caches -128 to 127, so you get the SAME object
+🔸 128 is outside the cache → two different objects, and == compares references
+
+✅ == checks the same object. .equals() checks the same value.
+
+💬 Have you ever shipped this bug? Be honest 😅
+📌 Save this for your next Java interview
+➡️ Follow @java.in60sec for Java in 60 seconds
+
+🎙️ Voice: ElevenLabs
+
+#java #javaprogramming #javadeveloper #coding #programming #learnjava #javainterview #softwareengineer #autoboxing #integercache #javatips #techreels #codingreels
+```
+
+## Ep 9 — StringBuilder vs + in a loop
+- **Look:** Ep 1–3 look · **Length:** 35.5 s · **Module:** `engine/shorts/ep09_concat.py`
+- **Files:** `episodes/ep09_stringbuilder/` (reel.mp4, voice.mp3, script.txt, caption.md, code/)
+- Real data (JDK 21): 50,000 iterations: += 999 ms, StringBuilder 5 ms on the run shown (timings vary by machine; all runs in code/timings.txt). 50,000 Strings, 5,745,124,495 characters copied (sum of lengths).
+
+**Script (Om, eleven_v4):**
+This loop looks harmless. Fifty thousand times, add a number to a string.
+Run it. One full second!
+Here's why. Strings are immutable. So every plus equals builds a brand new String, and copies everything so far.
+Fifty thousand new Strings. Almost six billion characters copied.
+The fix: a StringBuilder. It appends into one growing buffer.
+Run it again. Five milliseconds! About two hundred times faster.
+One plus between a few strings is fine. But in a loop, use StringBuilder. Follow for more Java in sixty seconds!
+
+**Caption:**
+```
+One innocent loop took a full second ⚡
+
+50,000 string concatenations. Watch what really happens 👇
+
+🔸 Strings are immutable, so every += builds a brand-new String
+🔸 Every new String copies everything so far: ~5.7 billion characters copied
+🔸 StringBuilder appends into one growing buffer: 999 ms → 5 ms on this run
+
+✅ A few + between strings is fine. In a loop, use StringBuilder.
+
+💬 What's the slowest loop you've ever fixed?
+📌 Save this for your next Java interview
+➡️ Follow @java.in60sec for Java in 60 seconds
+
+(Timings vary by machine; measured on JDK 21.)
+🎙️ Voice: ElevenLabs
+
+#java #javaprogramming #javadeveloper #coding #programming #learnjava #javainterview #softwareengineer #stringbuilder #performance #javatips #techreels #codingreels
+```
+
+## Ep 10 — Race condition on count++
+- **Look:** Ep 1–3 look, story-led script (trial) · **Length:** 49.1 s · **Module:** `engine/shorts/ep10_race.py`
+- **Files:** `episodes/ep10_race_condition/` (reel.mp4, voice.mp3, script.txt, caption.md, code/)
+- Real data (Race.java, JDK 21): 5 runs = 173,191 · 200,000 · 164,344 · 140,219 · 156,329; AtomicInteger = 200,000 in 5/5 runs. javap: count++ = getstatic / iconst_1 / iadd / putstatic. Story trial (cashiers Shanaya and Ravi) was posted; John then decided to go back to the technical script style.
+
+**Script (Om, eleven_v4):**
+Two cashiers. One shared notebook. They both make a sale... at the same moment.
+Shanaya reads the total: ten. Ravi reads it too: ten.
+Shanaya writes eleven. Ravi writes eleven.
+Two sales, but the total only went up by one. A sale just vanished.
+That's a race condition. In Java, count plus plus looks like one step. It's actually three: read, add, write.
+Two threads, a hundred thousand each. Expected: two hundred thousand.
+We ran it five times. A different answer almost every run. And once, it was even right. That's what makes this bug so dangerous.
+The fix: Atomic Integer. Read, add and write happen as one unbreakable step.
+Two hundred thousand. Every single time.
+Follow for more Java in sixty seconds!
+
+**Caption:**
+```
+2 sales. Total went up by 1. Where did the other sale go? 🤯
+
+Your code has this bug too 👇
+
+🔸 count++ looks like one step, but it's three: read, add, write
+🔸 Two threads read the same value, so one write overwrites the other
+🔸 We ran it 5 times: 173,191 · 200,000 · 164,344 · 140,219 · 156,329 (expected 200,000)
+🔸 Once it was right by luck. That's why it slips past testing
+
+✅ Fix: AtomicInteger, so read, add and write happen as one atomic step. 200,000 every time.
+
+💬 Ever chased a bug that only shows up sometimes?
+📌 Save this for your next Java interview
+➡️ Follow @java.in60sec for Java in 60 seconds
+
+(Real runs on JDK 21. Your numbers will differ.)
+🎙️ Voice: ElevenLabs
+
+#java #javaprogramming #javadeveloper #coding #programming #learnjava #javainterview #softwareengineer #multithreading #concurrency #racecondition #atomicinteger #backenddeveloper #techreels #codingreels
+```
+
+## Ep 11 — volatile: visibility
+- **Look:** Ep 1–3 look · **Length:** 44.5 s · **Module:** `engine/shorts/ep11_volatile.py`
+- **Files:** `episodes/ep11_volatile/` (reel.mp4, voice.mp3, script.txt, caption.md, code/)
+- Real data (Stop.java, JDK 21): without volatile the worker was still running 5 s after running = false (3/3 runs); with volatile it stopped (3/3).
+
+**Script (Om, eleven_v4):**
+This loop should stop after one second. It never stops.
+Main sets running to false... but the worker thread keeps spinning. Forever.
+Here's why. Without volatile, Java doesn't promise other threads will ever see the change.
+The JIT compiler sees running never changes inside the loop, so it reads it once and keeps reusing that value.
+Main's write never reaches the worker.
+The fix is one keyword: volatile. Now every read goes to main memory. The worker sees false and stops instantly.
+But careful: volatile gives visibility, not atomicity. count plus plus still needs Atomic Integer.
+volatile means every thread sees the latest value. Follow for more Java in sixty seconds!
+
+**Caption:**
+```
+This loop should stop after 1 second. It ran forever. 🤯
+
+One missing keyword 👇
+
+🔸 Main sets running = false, but the worker thread never sees it
+🔸 Without volatile, the JIT can read the flag once and reuse that value forever
+🔸 Our real run: worker STILL RUNNING 5 s later (3 out of 3 runs)
+🔸 Add volatile: every read goes to main memory, so the worker stops instantly
+
+⚠️ volatile = visibility, NOT atomicity. count++ still needs AtomicInteger.
+
+💬 Have you ever had a thread that just wouldn't stop?
+📌 Save this for your next Java interview
+➡️ Follow @java.in60sec for Java in 60 seconds
+
+(Real runs on JDK 21.)
+🎙️ Voice: ElevenLabs
+
+#java #javaprogramming #javadeveloper #coding #programming #learnjava #javainterview #softwareengineer #multithreading #concurrency #volatile #jvm #backenddeveloper #techreels #codingreels
+```
+
+## Ep 12 — final vs immutable
+- **Look:** Ep 1–3 look · **Length:** 43.0 s · **Module:** `engine/shorts/ep12_final.py`
+- **Files:** `episodes/ep12_final_vs_immutable/` (reel.mp4, voice.mp3, script.txt, caption.md, code/)
+- Real data (JDK 21): final List add() prints [Om, John]; reassigning gives "error: cannot assign a value to final variable names"; List.of(...).add() throws java.lang.UnsupportedOperationException.
+
+**Script (Om, eleven_v4):**
+It's final. So it can't change... right? Watch.
+names dot add Om. names dot add John. It worked. The final list just changed.
+Here's why. final locks the variable, not the object.
+The variable names will always point to the same list. Try to point it at a new list, and the compiler stops you: cannot assign a value to final variable.
+But the list itself is still a normal ArrayList. Add, remove, anything.
+Want a list that can never change? Use List dot of. Now add throws an Unsupported Operation Exception.
+final means the reference can't move. Immutable means the object can't change.
+Follow for more Java in sixty seconds!
+
+**Caption:**
+```
+It's final. So why did it just change? 🤯
+
+The most common Java interview trap 👇
+
+🔸 final locks the VARIABLE, not the object
+🔸 Reassign it → compile error: "cannot assign a value to final variable names"
+🔸 But the ArrayList itself? add, remove, anything still works
+🔸 Want a list that never changes? List.of(), and add() throws UnsupportedOperationException
+
+✅ final = the reference can't move. Immutable = the object can't change.
+
+💬 Did you know final doesn't make objects immutable?
+📌 Save this for your next Java interview
+➡️ Follow @java.in60sec for Java in 60 seconds
+
+(Real output from JDK 21.)
+🎙️ Voice: ElevenLabs
+
+#java #javaprogramming #javadeveloper #coding #programming #learnjava #javainterview #softwareengineer #final #immutable #javatips #backenddeveloper #techreels #codingreels
+```
+
+## Ep 13 — Stack vs Heap: where variables live
+- **Look:** Look 2 (step colours, safe margins) · **Length:** 47.2 s · **Module:** `engine/shorts/ep13_stackheap.py`
+- **Files:** `episodes/ep13_stack_vs_heap/` (reel.mp4, voice.mp3, script.txt, caption.md, code/)
+- Real data (Deep.java, JDK 21): StackOverflowError after 48,572 / 10,732 / 23,306 calls in 3 runs.
+
+**Script (Om, eleven_v4):**
+Where does Java keep your variables? In two places: the stack and the heap.
+Every method call gets its own stack frame. Local variables like int age live right inside it.
+But new creates an object, and objects always live on the heap. The variable only holds a reference, an arrow to that object.
+When the method returns, its frame is popped, and age is gone instantly. The object stays on the heap until nothing points to it. Then the garbage collector frees it.
+And the stack is small. A method that calls itself forever crashed every time we ran it, somewhere between ten and fifty thousand calls. Stack Overflow Error.
+Stack: method calls and local variables. Heap: every object. Follow for more Java in sixty seconds!
+
+**Caption:**
+```
+Where does Java actually keep your variables? 🧠
+
+Stack vs Heap in 4 steps 👇
+
+🔵 STACK: every method call gets a frame. int age lives inside it
+🟣 HEAP: new creates an object on the heap. The variable holds only a reference
+🟢 RETURN: frame popped, age gone instantly. The object stays until the GC frees it
+🔴 OVERFLOW: the stack is small. Real runs crashed at 48,572 · 10,732 · 23,306 calls → StackOverflowError
+
+✅ Stack = method calls + local variables. Heap = every object.
+
+💬 Ever hit a StackOverflowError in production?
+📌 Save this for your next Java interview
+➡️ Follow @java.in60sec for Java in 60 seconds
+
+(Real runs on JDK 21.)
+🎙️ Voice: ElevenLabs
+
+#java #javaprogramming #javadeveloper #coding #programming #learnjava #javainterview #softwareengineer #jvm #stackvsheap #memorymanagement #backenddeveloper #techreels #codingreels
+```
+
+## Ep 14 — Garbage Collection: young and old generation
+- **Look:** Look 2 (step colours, safe margins) · **Length:** 43.4 s · **Module:** `engine/shorts/ep14_gc.py`
+- **Files:** `episodes/ep14_garbage_collection/` (reel.mp4, voice.mp3, script.txt, caption.md, code/)
+- Real data (Young.java, JDK 21, G1, -Xmx256m -Xlog:gc): 10,000,000 strings → 7 Pause Young (1.517, 0.709, 1.386, 0.716, 1.773, 1.536, 1.375 ms), 0 Pause Full, heap after each pause 1 MB (before: 7M, 18M, then 57M ×5). One sentence re-voiced so the narration matches the log.
+
+**Script (Om, eleven_v4):**
+Ten million objects. Who deletes them? The garbage collector.
+The heap is split into a young generation and an old generation. Every new object is born young.
+Most objects die young, like the temporary strings in this loop.
+So the collector cleans the young generation often, and it's fast. We created ten million strings: seven young collections, each under two milliseconds. Each one cleaned the young space down to one megabyte. Zero full collections.
+Objects that survive several collections are promoted to the old generation. It's cleaned rarely, but it takes longer.
+Most objects die young, and Java's garbage collector is built for exactly that. Follow for more Java in sixty seconds!
+
+**Caption:**
+```
+10 million objects. Who deletes them? 🗑️
+
+Java's garbage collector in 4 steps 👇
+
+🔵 The heap is split: YOUNG generation + OLD generation
+🟠 Most objects die young, like temp strings in a loop
+🟢 Real run: 7 young GCs, 0.7–1.8 ms each, heap back to 1 MB every time. 0 full GCs.
+🟣 Objects that survive several GCs get promoted to OLD, which is cleaned rarely but slower
+
+✅ Most objects die young, and the GC is built for exactly that.
+
+💬 Which GC does your production app use? G1, ZGC, something else?
+📌 Save this for your next Java interview
+➡️ Follow @java.in60sec for Java in 60 seconds
+
+(Real GC log: JDK 21, G1, -Xlog:gc.)
+🎙️ Voice: ElevenLabs
+
+#java #javaprogramming #javadeveloper #coding #programming #learnjava #javainterview #softwareengineer #garbagecollection #jvm #g1gc #performance #backenddeveloper #techreels #codingreels
 ```
 
 ---

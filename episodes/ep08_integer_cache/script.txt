@@ -1,0 +1,7 @@
+Will both of these print true? Integer one twenty seven, double equals, one twenty seven. And one twenty eight, double equals, one twenty eight.
+Run it. True then false!
+Here's why. Autoboxing turns every Integer into a call to Integer dot valueOf.
+And valueOf keeps a cache from minus one twenty eight to one twenty seven. Inside that range, you get the same cached object. Outside it, a brand new Integer, every time.
+So a and b are one object. But c and d are two different objects. And double equals compares references, not values.
+The fix? Compare values with dot equals. Now both print true.
+Double equals checks the same object. Dot equals checks the same value. Follow for more Java in sixty seconds!

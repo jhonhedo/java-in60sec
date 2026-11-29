@@ -1,0 +1,18 @@
+fig     hashCode=101380      index=5
+olive   hashCode=105832923   index=5
+grape   hashCode=98615627    index=11
+tomato  hashCode=-868130806  index=11
+tulip   hashCode=110721138   index=11
+Collections.synchronizedMap T1 put(olive)->bucket 5:  601 ms | T3 put(tulip)->bucket 11:  601 ms | get(grape):  601 ms
+ConcurrentHashMap          T1 put(olive)->bucket 5:    0 ms | T3 put(tulip)->bucket 11:  600 ms | get(grape):    0 ms
+CHM bucket 5: fig -> olive -> null
+CHM bucket 11: grape -> tomato -> tulip -> null
+fig     hashCode=101380      index=5
+olive   hashCode=105832923   index=5
+grape   hashCode=98615627    index=11
+tomato  hashCode=-868130806  index=11
+tulip   hashCode=110721138   index=11
+Collections.synchronizedMap T1 put(olive)->bucket 5:  601 ms | T3 put(tulip)->bucket 11:  601 ms | get(grape):  600 ms
+ConcurrentHashMap          T1 put(olive)->bucket 5:    0 ms | T3 put(tulip)->bucket 11:  600 ms | get(grape):    0 ms
+CHM bucket 5: fig -> olive -> null
+CHM bucket 11: grape -> tomato -> tulip -> null

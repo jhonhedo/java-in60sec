@@ -1,0 +1,12 @@
+main: running = false
+worker stopped
+done
+--
+main: running = false
+worker stopped
+done
+--
+main: running = false
+worker stopped
+done
+--

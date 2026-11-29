@@ -1,0 +1,8 @@
+It's final. So it can't change... right? Watch.
+names dot add Om. names dot add John. It worked. The final list just changed.
+Here's why. final locks the variable, not the object.
+The variable names will always point to the same list. Try to point it at a new list, and the compiler stops you: cannot assign a value to final variable.
+But the list itself is still a normal ArrayList. Add, remove, anything.
+Want a list that can never change? Use List dot of. Now add throws an Unsupported Operation Exception.
+final means the reference can't move. Immutable means the object can't change.
+Follow for more Java in sixty seconds!

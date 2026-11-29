@@ -1,0 +1,6 @@
+Where does Java keep your variables? In two places: the stack and the heap.
+Every method call gets its own stack frame. Local variables like int age live right inside it.
+But new creates an object, and objects always live on the heap. The variable only holds a reference, an arrow to that object.
+When the method returns, its frame is popped, and age is gone instantly. The object stays on the heap until nothing points to it. Then the garbage collector frees it.
+And the stack is small. A method that calls itself forever crashed every time we ran it, somewhere between ten and fifty thousand calls. Stack Overflow Error.
+Stack: method calls and local variables. Heap: every object. Follow for more Java in sixty seconds!

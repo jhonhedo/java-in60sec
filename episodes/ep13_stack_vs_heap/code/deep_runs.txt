@@ -1,0 +1,3 @@
+java.lang.StackOverflowError after 48572 calls
+java.lang.StackOverflowError after 10732 calls
+java.lang.StackOverflowError after 23306 calls

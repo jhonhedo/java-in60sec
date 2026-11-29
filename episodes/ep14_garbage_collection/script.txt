@@ -1,0 +1,6 @@
+Ten million objects. Who deletes them? The garbage collector.
+The heap is split into a young generation and an old generation. Every new object is born young.
+Most objects die young, like the temporary strings in this loop.
+So the collector cleans the young generation often, and it's fast. We created ten million strings: seven young collections, each under two milliseconds. Each one cleaned the young space down to one megabyte. Zero full collections.
+Objects that survive several collections are promoted to the old generation. It's cleaned rarely, but it takes longer.
+Most objects die young, and Java's garbage collector is built for exactly that. Follow for more Java in sixty seconds!

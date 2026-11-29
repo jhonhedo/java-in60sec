@@ -1,0 +1,8 @@
+This loop should stop after one second. It never stops.
+Main sets running to false... but the worker thread keeps spinning. Forever.
+Here's why. Without volatile, Java doesn't promise other threads will ever see the change.
+The JIT compiler sees running never changes inside the loop, so it reads it once and keeps reusing that value.
+Main's write never reaches the worker.
+The fix is one keyword: volatile. Now every read goes to main memory. The worker sees false and stops instantly.
+But careful: volatile gives visibility, not atomicity. count plus plus still needs Atomic Integer.
+volatile means every thread sees the latest value. Follow for more Java in sixty seconds!

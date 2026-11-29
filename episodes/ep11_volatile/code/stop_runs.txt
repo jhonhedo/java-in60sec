@@ -1,0 +1,9 @@
+main: running = false
+worker STILL RUNNING after 5 s
+--
+main: running = false
+worker STILL RUNNING after 5 s
+--
+main: running = false
+worker STILL RUNNING after 5 s
+--

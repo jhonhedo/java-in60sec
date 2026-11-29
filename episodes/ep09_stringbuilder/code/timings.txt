@@ -1,0 +1,5 @@
+batch 1 (slow): 1024 1047 999 986 964
+batch 1 (fast): 5 6 5 4 6
+batch 2 (slow): 998 954 968 1032 950
+batch 2 (fast): 7 5 7 8 7
+shown in video: 999 ms (batch 1, run 3) and 5 ms (batch 1, run 1); OpenJDK 21.0.12, 2 vCPU cloud workspace

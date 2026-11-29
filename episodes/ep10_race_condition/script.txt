@@ -1,0 +1,10 @@
+Two cashiers. One shared notebook. They both make a sale... at the same moment.
+Shanaya reads the total: ten. Ravi reads it too: ten.
+Shanaya writes eleven. Ravi writes eleven.
+Two sales, but the total only went up by one. A sale just vanished.
+That's a race condition. In Java, count plus plus looks like one step. It's actually three: read, add, write.
+Two threads, a hundred thousand each. Expected: two hundred thousand.
+We ran it five times. A different answer almost every run. And once, it was even right. That's what makes this bug so dangerous.
+The fix: Atomic Integer. Read, add and write happen as one unbreakable step.
+Two hundred thousand. Every single time.
+Follow for more Java in sixty seconds!

@@ -1,0 +1,6 @@
+Three threads. One shared map. Who has to wait?
+With Collections dot synchronizedMap, every call locks the whole map. Thread two is writing to bucket eleven. So thread one and thread three just wait. Even thread one, whose bucket is free. One at a time.
+Now, ConcurrentHashMap. It only locks the bucket it writes to. Thread one and thread two write at the same time.
+Thread three wants bucket eleven too. So it waits, but only for that bucket.
+And get never takes a lock. Not even on a locked bucket.
+One lock for everything, versus one lock per bucket. Follow for more Java in sixty seconds!
