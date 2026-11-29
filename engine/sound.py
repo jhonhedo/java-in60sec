@@ -72,7 +72,7 @@ for t, kind in anim.SFX:
 t = np.arange(N) / SR
 chords = [[110, 164.8, 220, 261.6], [87.3, 130.8, 174.6, 220], [130.8, 196, 261.6, 329.6], [98, 146.8, 196, 246.9]]
 pad = np.zeros(N)
-for k, ch in enumerate(chords * 3):
+for k, ch in enumerate(chords * max(3, int(anim.DUR // 20) + 1)):  # reels (<=60 s) unchanged; long chapters keep the pad
     st = k * 5.0; n0, n1 = int(st * SR), min(N, int((st + 6.0) * SR))
     if n0 >= N: break
     tt = t[n0:n1] - st
