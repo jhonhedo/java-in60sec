@@ -124,3 +124,35 @@ Let's settle it 👇
 
 #java #arraylist #linkedlist #javaprogramming #datastructures #collections #javainterview #coding #programming #learnjava #javadeveloper #softwareengineer #dsa #techreels #codingreels
 ```
+
+---
+
+# Long-form (YouTube, 16:9)
+
+## L1: HashMap Internals: The Complete Guide (rendered 29 Nov 2026)
+
+- **Length:** 7:27, 1920x1080, -14.7 LUFS. Voice: Om (ElevenLabs eleven_v4), one MP3 per chapter in `vo/l1_ch00..09.mp3`.
+- **Build:** `engine/make_longform.sh engine/l1_chapters.txt L1_HashMap_Internals.mp4` (chapter modules `engine/l1_ch*.py` on `engine/wide.py`; beats keyed to Om's word times in `engine/l1_text/`). Voice files need the 2 s lead-in pad (`vo/*_lf.mp3`, see l1_chapters.txt).
+- **Code for viewers:** `L1-hashmap/` (one Java file per chapter, real JDK 21 output in its README).
+- **Thumbnail:** "Same hash?" (`"Aa" = 2112`, `"BB" = 2112`, both keys in bucket 0).
+
+**Title:**
+```
+"Aa" and "BB" Have the Same Hash. Here's How HashMap Survives
+```
+
+**Chapters:**
+```
+0:00 Two keys, one hashCode
+0:33 Why HashMap is fast
+1:07 From key to bucket
+2:04 What put() really does
+2:46 Collisions
+3:42 Resizing
+4:29 Treeify: chain to red-black tree
+5:24 Three traps
+6:20 Interview corner
+7:01 The rule
+```
+
+**Code link:** https://github.com/jhonhedo/java-in60sec/tree/main/L1-hashmap

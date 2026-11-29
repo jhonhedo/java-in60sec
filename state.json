@@ -22,5 +22,18 @@
     "Records in Java",
     "Virtual threads (Project Loom)"
   ],
-  "done": ["String Pool: == vs .equals()", "HashMap internals", "ArrayList vs LinkedList"]
+  "done": [
+    "String Pool: == vs .equals()",
+    "HashMap internals",
+    "ArrayList vs LinkedList"
+  ],
+  "longform": {
+    "done": [
+      "L1 HashMap Internals: The Complete Guide (7:27, 16:9)"
+    ],
+    "next": "L2 Java Concurrency from zero (promised on the L1 end screen)",
+    "backlog": [
+      "Stack, Heap and Garbage Collection"
+    ]
+  }
 }
