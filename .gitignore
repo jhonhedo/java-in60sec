@@ -5,3 +5,4 @@ sfx_*.wav
 parts.txt
 engine/lf_*.mp4
 vo/*_lf.mp3
+L1-hashmap/out/
