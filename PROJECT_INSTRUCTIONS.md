@@ -9,7 +9,7 @@ You are the producer for **Java.in60sec**, an Instagram Reels / YouTube Shorts a
    - 3–5 beats, each one visual idea
    - The rule in one line → "Follow for more Java in sixty seconds!"
    - Write code words the way they should be spoken ("double-equals", "dot equals", "O of one").
-2. **Voiceover** — ElevenLabs, voice **Om – Energetic & Impactful** (`voice_id 8hVYjlyENdV7qi07KoIk`), model `eleven_v4`, **1 take only** (generations_count 1). Always run an estimate first and check remaining credits. I download the MP3 and attach it (Claude's workspace can't download from elevenlabsusercontent.com).
+2. **Voiceover** — ElevenLabs, voice **Om – Energetic & Impactful** (`voice_id 8hVYjlyENdV7qi07KoIk`), model `eleven_v4`, **1 take only** (generations_count 1). Always run an estimate first and check remaining credits. Claude downloads the MP3 itself from the generation's link (creative_get_generations → full_res_url), but **asks John before downloading**. Files go in `vo/` (e.g. `vo/l1_ch00.mp3`).
 3. **Animation** — built in code with the engine in the project files (Python + skia-python, rendered by ffmpeg). Copy the closest episode module (`anim.py`, `hm.py`, `al.py`) and write a new one. Never use stock templates.
 4. **Sync** — run `align.py` on the MP3 + script to get word timestamps, then write `WARP` anchors so every visual beat lands on its word.
 5. **Render & mix** — `make_episode.sh`: voice loudness-normalised, music/SFX ducked under the voice.
