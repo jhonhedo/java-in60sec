@@ -7,7 +7,9 @@
 | 1 | String Pool: `==` vs `.equals()` | 50 s | `anim.py` | java_string_pool_om.mp4 | Ready |
 | 2 | HashMap internals | 53 s | `hm.py` | java_hashmap_om.mp4 | Ready |
 | 3 | ArrayList vs LinkedList | 36 s | `al.py` | java_arraylist_vs_linkedlist_om.mp4 | Ready |
-| 4–6 | (made outside this repo — details not recorded yet) | | | | Posted |
+| 4 | Why String is immutable | | (made outside this repo) | | Posted |
+| 5 | equals() & hashCode() contract | | (made outside this repo) | | Posted |
+| 6 | HashSet uses a HashMap inside | | (made outside this repo) | | Posted |
 | 7 | ConcurrentHashMap vs synchronizedMap | 38.6 s | `engine/shorts/ep07_chm.py` | episodes/ep07_concurrenthashmap/reel.mp4 | Ready (Ep 1–3 look) |
 | 8 | Integer cache: why 127 == 127 but 128 != 128 | 48.6 s | `engine/shorts/ep08_cache.py` | episodes/ep08_integer_cache/reel.mp4 | Ready (Ep 1–3 look) |
 | 9 | StringBuilder vs + in a loop | 35.5 s | `engine/shorts/ep09_concat.py` | episodes/ep09_stringbuilder/reel.mp4 | Ready (Ep 1–3 look) |
@@ -18,7 +20,6 @@
 | 14 | Garbage Collection: young and old generation | 43.4 s | `engine/shorts/ep14_gc.py` | episodes/ep14_garbage_collection/reel.mp4 | Ready (Look 2 (step colours, safe margins)) |
 
 ## Topic backlog
-- Why `String` is immutable
 - `static` explained with memory
 - Checked vs unchecked exceptions
 - Java Streams: lazy evaluation
