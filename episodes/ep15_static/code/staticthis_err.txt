@@ -1,0 +1,4 @@
+StaticThis.java:4: error: non-static variable this cannot be referenced from a static context
+        this.mine = 0;
+        ^
+1 error

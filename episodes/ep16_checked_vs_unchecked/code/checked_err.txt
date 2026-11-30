@@ -1,0 +1,4 @@
+Checked.java:4: error: unreported exception IOException; must be caught or declared to be thrown
+        String s = Files.readString(Path.of("config.txt"));
+                                   ^
+1 error

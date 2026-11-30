@@ -33,9 +33,9 @@ def badge(c, s, x, y, col, k, size=34, font=None, a=1.0, fill=0.18):
     rrect(c, -w / 2, -h / 2, w / 2, h / 2, h / 2, P(col, a, stroke=3))
     text(c, s, 0, size * .36, f, col, a, 'c', glow=6); c.restore()
 
-def header(c, t, t0, title, title_col, sub, a=1.0):
+def header(c, t, t0, title, title_col, sub, a=1.0, dy=0):
     ha = eout(prog(t, t0, t0 + .6)) * a
-    c.save(); c.translate(0, -30 * (1 - ha))
+    c.save(); c.translate(0, dy - 30 * (1 - ha))
     tag = 'JAVA IN 60s'; fw = F(INTER_B, 26).measureText(tag) + 40
     rrect(c, 60, 72, 60 + fw, 116, 22, P(POOL, .15 * ha)); rrect(c, 60, 72, 60 + fw, 116, 22, P(POOL, .8 * ha, stroke=2))
     text(c, tag, 80, 103, F(INTER_B, 26), POOL, ha)
@@ -77,13 +77,13 @@ def captions(c, t, caps, y=1850):
             rrect(c, x - 28, yy - 52, x + w + 28, yy + 20, 20, P(INK, .82 * k))
             for s, col in segs: x += text(c, s, x, yy, f, col, k)
 
-def end_card(c, t, e0, rows, line1, line2, line2_col, follow_t):
+def end_card(c, t, e0, rows, line1, line2, line2_col, follow_t, follow_y=1600, top_y=560):
     endk = eio(prog(t, e0, e0 + .6))
     if endk <= 0: return
     c.drawRect(skia.Rect.MakeWH(W, H), P(INK, .93 * endk))
-    text(c, 'THE RULE', W / 2, 560, F(INTER_BLK, 40), STACK, eout(prog(t, e0, e0 + .5)), 'c')
+    text(c, 'THE RULE', W / 2, top_y, F(INTER_BLK, 40), STACK, eout(prog(t, e0, e0 + .5)), 'c')
     for i, (key, kcol, desc, at) in enumerate(rows):
-        y = 740 + i * 190
+        y = top_y + 180 + i * 190
         k = eback(prog(t, at, at + .45)); a = eout(prog(t, at, at + .3))
         c.save(); c.translate(-80 * (1 - k), 0)
         rrect(c, 70, y - 74, 1010, y + 62, 30, P(kcol, .10 * a)); rrect(c, 70, y - 74, 1010, y + 62, 30, P(kcol, .8 * a, stroke=3))
@@ -91,11 +91,11 @@ def end_card(c, t, e0, rows, line1, line2, line2_col, follow_t):
         text(c, desc, 975, y + 14, F(INTER_B, 38), TXT, a, 'r'); c.restore()
     if line1:
         a2 = eout(prog(t, line1[1], line1[1] + .4))
-        text(c, line1[0], W / 2, 740 + len(rows) * 190 + 40, F(INTER_B, 46), TXT, a2, 'c')
-        if line2: text(c, line2, W / 2, 740 + len(rows) * 190 + 120, F(INTER_BLK, 64), line2_col, a2, 'c', glow=12)
+        text(c, line1[0], W / 2, top_y + 180 + len(rows) * 190 + 40, F(INTER_B, 46), TXT, a2, 'c')
+        if line2: text(c, line2, W / 2, top_y + 180 + len(rows) * 190 + 120, F(INTER_BLK, 64), line2_col, a2, 'c', glow=12)
     a3 = eout(prog(t, follow_t, follow_t + .4))
-    text(c, 'Save this for your next interview', W / 2, 1600, F(INTER_SB, 38), MUTED, a3, 'c')
-    text(c, 'Follow for more Java in 60s', W / 2, 1660, F(INTER_B, 40), POOL, a3, 'c')
+    text(c, 'Save this for your next interview', W / 2, follow_y, F(INTER_SB, 38), MUTED, a3, 'c')
+    text(c, 'Follow for more Java in 60s', W / 2, follow_y + 60, F(INTER_B, 40), POOL, a3, 'c')
 
 def overlay(c, real, dur):
     c.drawRect(skia.Rect.MakeWH(W, H), VIG)

@@ -1,0 +1,7 @@
+This line won't even compile. This one compiles perfectly... and crashes at runtime. Why?
+Files dot readString throws IOException. That's a checked exception. The compiler forces you to handle it.
+name dot length can throw a NullPointerException. That's unchecked. The compiler says nothing. You find out when it crashes.
+Rule of thumb: if it extends RuntimeException, it's unchecked.
+Checked exceptions are things outside your control, like a missing file or a network failure. Catch them, or declare throws.
+Unchecked exceptions are bugs in your code. Don't catch them. Fix them.
+Checked: the compiler makes you deal with it. Unchecked: production does. Follow for more Java in sixty seconds!

@@ -1,0 +1,7 @@
+Same constructor. Same plus plus. But total says three... and mine says one. Why?
+Look at one word: static.
+mine is an instance field. Every new Counter gets its own copy. a, b and c each count to one.
+total is static. It doesn't belong to any object. There's only one copy, on the class itself. So all three objects add to the same number. Three.
+That's why you write Counter dot total, not a dot total.
+And it's why a static method can't use this. There is no object.
+Instance field: one per object. Static field: one per class. Follow for more Java in sixty seconds!

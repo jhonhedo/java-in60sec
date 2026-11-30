@@ -1,0 +1,2 @@
+total = 3
+a.mine = 1, b.mine = 1, c.mine = 1

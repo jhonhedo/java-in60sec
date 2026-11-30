@@ -1,0 +1,4 @@
+AccessViaInstance.java:5: warning: [static] static variable should be qualified by type name, AccessViaInstance, instead of by an expression
+        a.total++;
+         ^
+1 warning

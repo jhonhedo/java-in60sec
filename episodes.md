@@ -1,6 +1,6 @@
 # Java.in60sec — Episode Log
 
-**Shorts style (from Ep 13):** Look 2 — one colour per step, eyebrow + two-tone headline + one card, isometric scene. All text between y=250 and y=1560 (1080×1920), lower-right kept clear of Instagram's icons. Technical scripts (no story-led scripts). Build: `engine/shorts/make.sh <module> <duration> <voice.mp3> <out.mp4>`.
+**Shorts style (from Ep 15, 30 Nov 2026):** the old Ep 1–3 look only (navy, code panel, Run/console, diagram, caption pill, THE RULE card), with Instagram safe margins: header pushed down (dy=230), caption pill at y=1500, all text between y=250 and y=1560, lower-right kept clear of the icons. Look 2 (Ep 13–14) is dropped. Technical scripts with a strong hook for freshers and experienced devs; no story-led scripts. No ElevenLabs credit line needed (Starter plan). Build: `engine/shorts/make.sh <module> <duration> <voice.mp3> <out.mp4>`.
 
 | # | Topic | Length | Engine module | Video file | Status |
 |---|-------|--------|---------------|------------|--------|
@@ -18,6 +18,8 @@
 | 12 | final vs immutable | 43.0 s | `engine/shorts/ep12_final.py` | episodes/ep12_final_vs_immutable/reel.mp4 | Ready (Ep 1–3 look) |
 | 13 | Stack vs Heap: where variables live | 47.2 s | `engine/shorts/ep13_stackheap.py` | episodes/ep13_stack_vs_heap/reel.mp4 | Ready (Look 2 (step colours, safe margins)) |
 | 14 | Garbage Collection: young and old generation | 43.4 s | `engine/shorts/ep14_gc.py` | episodes/ep14_garbage_collection/reel.mp4 | Ready (Look 2 (step colours, safe margins)) |
+| 15 | static explained with memory | 39.8 s | `engine/shorts/ep15_static.py` | episodes/ep15_static/reel.mp4 | Ready (old style + safe margins) |
+| 16 | Checked vs unchecked exceptions | 44.5 s | `engine/shorts/ep16_exceptions.py` | episodes/ep16_checked_vs_unchecked/reel.mp4 | Ready (old style + safe margins) |
 
 ## Topic backlog
 - `static` explained with memory
@@ -423,6 +425,79 @@ Java's garbage collector in 4 steps 👇
 🎙️ Voice: ElevenLabs
 
 #java #javaprogramming #javadeveloper #coding #programming #learnjava #javainterview #softwareengineer #garbagecollection #jvm #g1gc #performance #backenddeveloper #techreels #codingreels
+```
+
+## Ep 15 — static explained with memory
+- **Look:** old style + safe margins · **Length:** 39.8 s · **Module:** `engine/shorts/ep15_static.py`
+- **Files:** `episodes/ep15_static/` (reel.mp4, voice.mp3, script.txt, caption.md, code/)
+- Real data (JDK 21): Counter.java prints total = 3 and a.mine = 1, b.mine = 1, c.mine = 1; StaticThis.java gives "non-static variable this cannot be referenced from a static context"; a.total compiles, javac -Xlint:static warns.
+
+**Script (Om, eleven_v4):**
+Same constructor. Same plus plus. But total says three... and mine says one. Why?
+Look at one word: static.
+mine is an instance field. Every new Counter gets its own copy. a, b and c each count to one.
+total is static. It doesn't belong to any object. There's only one copy, on the class itself. So all three objects add to the same number. Three.
+That's why you write Counter dot total, not a dot total.
+And it's why a static method can't use this. There is no object.
+Instance field: one per object. Static field: one per class. Follow for more Java in sixty seconds!
+
+**Caption:**
+```
+Same constructor. Same ++. So why is total 3… and mine only 1? 🤯
+
+One keyword changes everything 👇
+
+🔸 mine is an instance field: every object gets its own copy (a, b, c each = 1)
+🔸 total is static: ONE copy, on the class itself. All 3 objects add to the same number
+🔸 That's why you write Counter.total, not a.total (javac -Xlint warns you)
+🔸 And why a static method can't use this: "non-static variable this cannot be referenced from a static context"
+
+✅ Instance field = one per object. Static field = one per class.
+
+💬 Freshers: did you know this? Seniors: ever seen a static counter cause a bug?
+📌 Save this for your next Java interview
+➡️ Follow @java.in60sec for Java in 60 seconds
+
+(Real output from JDK 21.)
+
+#java #javaprogramming #javadeveloper #coding #programming #learnjava #javainterview #softwareengineer #static #oop #freshers #backenddeveloper #techreels #codingreels
+```
+
+## Ep 16 — Checked vs unchecked exceptions
+- **Look:** old style + safe margins · **Length:** 44.5 s · **Module:** `engine/shorts/ep16_exceptions.py`
+- **Files:** `episodes/ep16_checked_vs_unchecked/` (reel.mp4, voice.mp3, script.txt, caption.md, code/)
+- Real data (JDK 21): Checked.java → "unreported exception IOException; must be caught or declared to be thrown"; Unchecked.java (javac -g) compiles, then NullPointerException: Cannot invoke "String.length()" because "name" is null.
+
+**Script (Om, eleven_v4):**
+This line won't even compile. This one compiles perfectly... and crashes at runtime. Why?
+Files dot readString throws IOException. That's a checked exception. The compiler forces you to handle it.
+name dot length can throw a NullPointerException. That's unchecked. The compiler says nothing. You find out when it crashes.
+Rule of thumb: if it extends RuntimeException, it's unchecked.
+Checked exceptions are things outside your control, like a missing file or a network failure. Catch them, or declare throws.
+Unchecked exceptions are bugs in your code. Don't catch them. Fix them.
+Checked: the compiler makes you deal with it. Unchecked: production does. Follow for more Java in sixty seconds!
+
+**Caption:**
+```
+This line won't compile. This one compiles… and crashes in production. 💥
+
+Checked vs unchecked exceptions 👇
+
+🔸 Files.readString() throws IOException: CHECKED. javac stops you: "unreported exception IOException; must be caught or declared to be thrown"
+🔸 name.length() on null: UNCHECKED. javac says nothing, then NullPointerException at runtime
+🔸 Rule of thumb: extends RuntimeException → unchecked
+🔸 Checked = outside your control (missing file, network). Catch it or declare throws
+🔸 Unchecked = a bug in your code. Don't catch it. Fix it.
+
+✅ Checked: the compiler makes you deal with it. Unchecked: production does.
+
+💬 Do you catch NullPointerException in your code? Be honest 👀
+📌 Save this for your next Java interview
+➡️ Follow @java.in60sec for Java in 60 seconds
+
+(Real compiler and runtime output, JDK 21.)
+
+#java #javaprogramming #javadeveloper #coding #programming #learnjava #javainterview #softwareengineer #exceptions #exceptionhandling #nullpointerexception #backenddeveloper #techreels #codingreels
 ```
 
 ---

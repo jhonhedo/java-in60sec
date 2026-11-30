@@ -1,8 +1,6 @@
 {
-  "next_episode": 15,
+  "next_episode": 17,
   "backlog": [
-    "static explained with memory",
-    "Checked vs unchecked exceptions",
     "Java Streams: lazy evaluation",
     "try-with-resources",
     "Interface vs abstract class",
@@ -25,7 +23,9 @@
     "volatile explained",
     "final vs immutable",
     "Stack vs Heap: where variables live",
-    "How Garbage Collection works (young/old generation)"
+    "How Garbage Collection works (young/old generation)",
+    "static explained with memory",
+    "Checked vs unchecked exceptions"
   ],
   "longform": {
     "done": [
@@ -36,5 +36,5 @@
       "Stack, Heap and Garbage Collection"
     ]
   },
-  "shorts_style": "Look 2 (step colours, safe margins y 250-1560); technical scripts; engine/shorts/"
+  "shorts_style": "Old Ep 1-3 look + safe margins (header dy=230, caption y=1500, text y 250-1560); Look 2 dropped 30 Nov; technical scripts with strong hooks"
 }
