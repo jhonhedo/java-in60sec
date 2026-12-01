@@ -1,0 +1,5 @@
+In Java Spring Boot, every app starts with this one annotation. But it's actually three.
+Open the source of SpringBootApplication. Inside: SpringBootConfiguration, which is just a Configuration class.
+EnableAutoConfiguration, which sets up beans based on your classpath.
+And ComponentScan, which finds your components in this package and below. That's why your main class belongs in the root package.
+Three annotations, one line. Follow for more Java in sixty seconds!

@@ -641,6 +641,20 @@ In Java, this stream printed 3… then the very next line crashed. 💥
 
 ---
 
+# Daily tracks (from 1 Dec 2026): 1 Java + 1 Java interview + 1 Spring Boot, each ≤ 30 s for interview/Spring Boot
+Same old look + safe margins. Interview reels: amber "INTERVIEW Q" tag. Spring Boot reels: green "SPRING BOOT" tag (#6DB33F).
+Folders: `interview/iqNN_*`, `springboot/sbNN_*`. Spring Boot demos: Maven Central is blocked in the build sandbox, so Spring facts come from the real Spring Boot source on GitHub (tag noted per reel); runnable Spring demos need John's PC.
+
+| # | Track | Topic | Length | Module | Status |
+|---|---|---|---|---|---|
+| IQ 01 | Interview | Can you override a static method? | 31.0 s | `engine/shorts/iq01_static_override.py` | Ready |
+| SB 01 | Spring Boot | @SpringBootApplication = 3 annotations | 28.5 s | `engine/shorts/sb01_springbootapp.py` | Ready |
+
+**Interview backlog:** HashMap vs ConcurrentHashMap vs Hashtable · final / finally / finalize · == vs equals on Integer (cache) · Why is main static? · String vs StringBuilder vs StringBuffer · Can a constructor be private? · Abstract class with a constructor?
+**Spring Boot backlog:** @Component vs @Bean · How Spring Boot starts (SpringApplication.run) · @Autowired: field vs constructor injection · @RestController vs @Controller · application.properties vs yml + profiles · Bean scopes: singleton vs prototype · @Transactional pitfalls
+
+---
+
 # Long-form (YouTube, 16:9)
 
 ## L1: HashMap Internals: The Complete Guide (rendered 29 Nov 2026)

@@ -1,0 +1,5 @@
+Java interview question: can you override a static method? Most people say yes. Watch.
+Parent p equals new Child. p dot who. It prints Parent, not Child.
+Static methods belong to the class, so Java picks them by the reference type, at compile time. That's method hiding, not overriding.
+Add Override, and the compiler says: static methods cannot be annotated with Override.
+Answer: no. Static methods are hidden, never overridden. Follow for more Java in sixty seconds!

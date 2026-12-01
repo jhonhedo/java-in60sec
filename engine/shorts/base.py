@@ -33,12 +33,13 @@ def badge(c, s, x, y, col, k, size=34, font=None, a=1.0, fill=0.18):
     rrect(c, -w / 2, -h / 2, w / 2, h / 2, h / 2, P(col, a, stroke=3))
     text(c, s, 0, size * .36, f, col, a, 'c', glow=6); c.restore()
 
-def header(c, t, t0, title, title_col, sub, a=1.0, dy=0):
+def header(c, t, t0, title, title_col, sub, a=1.0, dy=0, tag='JAVA IN 60s', tag_col=None):
+    tag_col = tag_col or POOL
     ha = eout(prog(t, t0, t0 + .6)) * a
     c.save(); c.translate(0, dy - 30 * (1 - ha))
-    tag = 'JAVA IN 60s'; fw = F(INTER_B, 26).measureText(tag) + 40
-    rrect(c, 60, 72, 60 + fw, 116, 22, P(POOL, .15 * ha)); rrect(c, 60, 72, 60 + fw, 116, 22, P(POOL, .8 * ha, stroke=2))
-    text(c, tag, 80, 103, F(INTER_B, 26), POOL, ha)
+    fw = F(INTER_B, 26).measureText(tag) + 40
+    rrect(c, 60, 72, 60 + fw, 116, 22, P(tag_col, .15 * ha)); rrect(c, 60, 72, 60 + fw, 116, 22, P(tag_col, .8 * ha, stroke=2))
+    text(c, tag, 80, 103, F(INTER_B, 26), tag_col, ha)
     x = 60 + text(c, title, 60, 196, F(MONO_B, 60), title_col, ha)
     if sub: text(c, sub, x + 16, 196, F(INTER_B, 42), MUTED, ha)
     c.restore()

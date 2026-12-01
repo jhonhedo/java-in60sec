@@ -89,5 +89,35 @@
       "The N+1 query problem"
     ]
   },
-  "roadmap_note": "John, 1 Dec 2026: finish Streams, Interfaces, OOP, Records/new features first; database topics later."
+  "roadmap_note": "John, 1 Dec 2026: finish Streams, Interfaces, OOP, Records/new features first; database topics later.",
+  "daily_plan": "3 videos/day: 1 Java (roadmap) + 1 Java interview (<=30s) + 1 Spring Boot (<=30s)",
+  "interview": {
+    "next": 2,
+    "done": [
+      "Can you override a static method?"
+    ],
+    "backlog": [
+      "HashMap vs ConcurrentHashMap vs Hashtable",
+      "final / finally / finalize",
+      "Why is main static?",
+      "String vs StringBuilder vs StringBuffer",
+      "Can a constructor be private?",
+      "Can an abstract class have a constructor?"
+    ]
+  },
+  "springboot": {
+    "next": 2,
+    "done": [
+      "@SpringBootApplication = 3 annotations"
+    ],
+    "backlog": [
+      "@Component vs @Bean",
+      "How Spring Boot starts (SpringApplication.run)",
+      "@Autowired: field vs constructor injection",
+      "@RestController vs @Controller",
+      "application.properties vs yml + profiles",
+      "Bean scopes: singleton vs prototype",
+      "@Transactional pitfalls"
+    ]
+  }
 }
