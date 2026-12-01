@@ -643,7 +643,7 @@ In Java, this stream printed 3… then the very next line crashed. 💥
 
 # Daily tracks (from 1 Dec 2026): 1 Java + 1 Java interview + 1 Spring Boot, each ≤ 30 s for interview/Spring Boot
 Same old look + safe margins. Interview reels: amber "INTERVIEW Q" tag. Spring Boot reels: green "SPRING BOOT" tag (#6DB33F).
-Folders: `interview/iqNN_*`, `springboot/sbNN_*`. Spring Boot demos: Maven Central is blocked in the build sandbox, so Spring facts come from the real Spring Boot source on GitHub (tag noted per reel); runnable Spring demos need John's PC.
+Folders: `interview/iqNN_*`, `springboot/sbNN_*`. Spring Boot reels (John, 1 Dec 2026): no running code. Explain how it works + the interview answer, with diagrams and real Spring Boot source/docs from GitHub (tag noted per reel) where it helps.
 
 | # | Track | Topic | Length | Module | Status |
 |---|---|---|---|---|---|

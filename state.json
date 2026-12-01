@@ -118,6 +118,7 @@
       "application.properties vs yml + profiles",
       "Bean scopes: singleton vs prototype",
       "@Transactional pitfalls"
-    ]
+    ],
+    "style": "No running code: explain how it works + interview answer; cite real Spring source/docs"
   }
 }
