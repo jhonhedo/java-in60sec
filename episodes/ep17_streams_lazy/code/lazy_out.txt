@@ -1,0 +1,5 @@
+--- nothing ran yet ---
+filter om
+filter john
+map john
+result JOHN

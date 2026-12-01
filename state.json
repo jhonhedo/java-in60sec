@@ -1,8 +1,6 @@
 {
-  "next_episode": 17,
+  "next_episode": 19,
   "backlog": [
-    "Java Streams: lazy evaluation",
-    "try-with-resources",
     "Interface vs abstract class",
     "Optional: stop returning null",
     "Pass-by-value: Java never passes by reference",
@@ -25,7 +23,9 @@
     "Stack vs Heap: where variables live",
     "How Garbage Collection works (young/old generation)",
     "static explained with memory",
-    "Checked vs unchecked exceptions"
+    "Checked vs unchecked exceptions",
+    "Java Streams: lazy evaluation",
+    "try-with-resources"
   ],
   "longform": {
     "done": [

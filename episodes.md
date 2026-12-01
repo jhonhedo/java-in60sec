@@ -20,6 +20,8 @@
 | 14 | Garbage Collection: young and old generation | 43.4 s | `engine/shorts/ep14_gc.py` | episodes/ep14_garbage_collection/reel.mp4 | Ready (Look 2 (step colours, safe margins)) |
 | 15 | static explained with memory | 39.8 s | `engine/shorts/ep15_static.py` | episodes/ep15_static/reel.mp4 | Ready (old style + safe margins) |
 | 16 | Checked vs unchecked exceptions | 44.5 s | `engine/shorts/ep16_exceptions.py` | episodes/ep16_checked_vs_unchecked/reel.mp4 | Ready (old style + safe margins) |
+| 17 | Java Streams: lazy evaluation | 45.0 s | `engine/shorts/ep17_lazy.py` | episodes/ep17_streams_lazy/reel.mp4 | Ready (old style + safe margins) |
+| 18 | try-with-resources | 48.4 s | `engine/shorts/ep18_twr.py` | episodes/ep18_try_with_resources/reel.mp4 | Ready (old style + safe margins) |
 
 ## Topic backlog
 - `static` explained with memory
@@ -498,6 +500,79 @@ Checked vs unchecked exceptions 👇
 (Real compiler and runtime output, JDK 21.)
 
 #java #javaprogramming #javadeveloper #coding #programming #learnjava #javainterview #softwareengineer #exceptions #exceptionhandling #nullpointerexception #backenddeveloper #techreels #codingreels
+```
+
+## Ep 17 — Java Streams: lazy evaluation
+- **Look:** old style + safe margins · **Length:** 45.0 s · **Module:** `engine/shorts/ep17_lazy.py`
+- **Files:** `episodes/ep17_streams_lazy/` (reel.mp4, voice.mp3, script.txt, caption.md, code/)
+- Real data (Lazy.java, JDK 21): "--- nothing ran yet ---", then filter om, filter john, map john, result JOHN; ravi never processed.
+
+**Script (Om, eleven_v4):**
+In Java, this stream has a filter and a map, both with print statements. Run it... and not one of them prints. Why?
+Streams are lazy. filter and map don't run anything. They just build a recipe.
+Work starts only when you call a terminal operation, like findFirst, collect, or forEach.
+And then it's smart. Each element goes through the whole pipeline, one at a time. Om fails the filter. John passes, gets mapped, and findFirst has its answer. Ravi is never even touched.
+That's why a stream without a terminal operation does nothing, and why findFirst on a huge list can finish instantly.
+Intermediate operations are lazy. The terminal operation runs the show. Follow for more Java in sixty seconds!
+
+**Caption:**
+```
+Java streams: filter + map with print statements… and NOTHING prints. 🤯
+
+Streams are lazy 👇
+
+🔸 filter() and map() don't run anything. They just build a recipe
+🔸 Work starts only at a terminal operation: findFirst(), collect(), forEach()
+🔸 Then elements go through the pipeline ONE at a time
+🔸 Real output: filter om → filter john → map john → result JOHN. "ravi" is never touched
+
+✅ Intermediate ops are lazy. The terminal op runs the show.
+
+💬 Did you know findFirst() can stop before reading the whole list?
+📌 Save this for your next Java interview
+➡️ Follow @java.in60sec for Java in 60 seconds
+
+(Real output, JDK 21.)
+
+#java #javaprogramming #javadeveloper #coding #programming #learnjava #javainterview #softwareengineer #javastreams #streamapi #java8 #backenddeveloper #techreels #codingreels
+```
+
+## Ep 18 — try-with-resources
+- **Look:** old style + safe margins · **Length:** 48.4 s · **Module:** `engine/shorts/ep18_twr.py`
+- **Files:** `episodes/ep18_try_with_resources/` (reel.mp4, voice.mp3, script.txt, caption.md, code/)
+- Real data (JDK 21): Leak.java → open db, working..., caught boom (no close); Twr.java → open db, open file, working..., close file, close db, caught boom.
+
+**Script (Om, eleven_v4):**
+In Java, this database connection never gets closed. One exception, and close is skipped.
+Here's the real run: open db, working, caught boom. No close.
+The fix: try with resources. Put the resource inside the try brackets.
+Now Java calls close for you, automatically, even when an exception is thrown.
+Real run: open db, open file, working, close file, close db, and only then, caught boom. Everything is closed before the catch block runs.
+Notice the order: resources close in reverse. Last opened, first closed.
+It works with anything that implements Auto Closeable: connections, streams, files.
+Open it in the try brackets, and it's closed for sure. Follow for more Java in sixty seconds!
+
+**Caption:**
+```
+In Java, one exception… and your database connection never closes. 😬
+
+try-with-resources fixes it 👇
+
+🔸 Old way: an exception skips db.close(). Real run: open db, working, caught boom. No close.
+🔸 Put the resource in try ( … ) and Java calls close() for you, even when an exception is thrown
+🔸 Real run: open db → open file → working → close file → close db → caught boom
+🔸 Closed BEFORE the catch block, in reverse order: last opened, first closed
+🔸 Works with anything that implements AutoCloseable: JDBC connections, streams, readers
+
+✅ Open it in try ( … ), and it's closed for sure.
+
+💬 Still closing resources in finally blocks?
+📌 Save this for your next Java interview
+➡️ Follow @java.in60sec for Java in 60 seconds
+
+(Real output, JDK 21.)
+
+#java #javaprogramming #javadeveloper #coding #programming #learnjava #javainterview #softwareengineer #trywithresources #exceptionhandling #jdbc #backenddeveloper #techreels #codingreels
 ```
 
 ---

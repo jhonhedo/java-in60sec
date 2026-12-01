@@ -1,0 +1,6 @@
+open db
+open file
+working...
+close file
+close db
+caught boom

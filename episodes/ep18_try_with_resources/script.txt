@@ -1,0 +1,8 @@
+In Java, this database connection never gets closed. One exception, and close is skipped.
+Here's the real run: open db, working, caught boom. No close.
+The fix: try with resources. Put the resource inside the try brackets.
+Now Java calls close for you, automatically, even when an exception is thrown.
+Real run: open db, open file, working, close file, close db, and only then, caught boom. Everything is closed before the catch block runs.
+Notice the order: resources close in reverse. Last opened, first closed.
+It works with anything that implements Auto Closeable: connections, streams, files.
+Open it in the try brackets, and it's closed for sure. Follow for more Java in sixty seconds!

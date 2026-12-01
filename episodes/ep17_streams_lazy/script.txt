@@ -1,0 +1,6 @@
+In Java, this stream has a filter and a map, both with print statements. Run it... and not one of them prints. Why?
+Streams are lazy. filter and map don't run anything. They just build a recipe.
+Work starts only when you call a terminal operation, like findFirst, collect, or forEach.
+And then it's smart. Each element goes through the whole pipeline, one at a time. Om fails the filter. John passes, gets mapped, and findFirst has its answer. Ravi is never even touched.
+That's why a stream without a terminal operation does nothing, and why findFirst on a huge list can finish instantly.
+Intermediate operations are lazy. The terminal operation runs the show. Follow for more Java in sixty seconds!
