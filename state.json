@@ -1,11 +1,28 @@
 {
   "next_episode": 20,
   "backlog": [
-    "Interface vs abstract class",
+    "map vs flatMap",
+    "groupingBy: SQL GROUP BY in one line",
+    "reduce vs sum vs collect",
     "Optional: stop returning null",
+    "Parallel streams: when they make it slower",
+    "Interface vs abstract class",
+    "default methods and the diamond problem",
+    "Functional interfaces: what a lambda really is",
+    "Comparator.comparing().thenComparing()",
     "Pass-by-value: Java never passes by reference",
+    "Overloading vs overriding: which method runs?",
+    "Composition over inheritance",
+    "Encapsulation: why fields should be private",
     "Records in Java",
-    "Virtual threads (Project Loom)"
+    "Sealed classes",
+    "Pattern matching for switch",
+    "Text blocks and var",
+    "Virtual threads (Project Loom)",
+    "JDBC basics",
+    "Connection pooling",
+    "Transactions",
+    "The N+1 query problem"
   ],
   "done": [
     "String Pool: == vs .equals()",
@@ -37,5 +54,40 @@
       "Stack, Heap and Garbage Collection"
     ]
   },
-  "shorts_style": "Old Ep 1-3 look + safe margins (header dy=230, caption y=1500, text y 250-1560); Look 2 dropped 30 Nov; technical scripts with strong hooks; hook first line must say \"Java\" (from Ep 17)"
+  "shorts_style": "Old Ep 1-3 look + safe margins (header dy=230, caption y=1500, text y 250-1560); Look 2 dropped 30 Nov; technical scripts with strong hooks; hook first line must say \"Java\" (from Ep 17)",
+  "roadmap": {
+    "1. Streams (finish)": [
+      "map vs flatMap",
+      "groupingBy: SQL GROUP BY in one line",
+      "reduce vs sum vs collect",
+      "Optional: stop returning null",
+      "Parallel streams: when they make it slower"
+    ],
+    "2. Interfaces": [
+      "Interface vs abstract class",
+      "default methods and the diamond problem",
+      "Functional interfaces: what a lambda really is",
+      "Comparator.comparing().thenComparing()"
+    ],
+    "3. OOP": [
+      "Pass-by-value: Java never passes by reference",
+      "Overloading vs overriding: which method runs?",
+      "Composition over inheritance",
+      "Encapsulation: why fields should be private"
+    ],
+    "4. Records & new Java features": [
+      "Records in Java",
+      "Sealed classes",
+      "Pattern matching for switch",
+      "Text blocks and var",
+      "Virtual threads (Project Loom)"
+    ],
+    "5. Later: Database": [
+      "JDBC basics",
+      "Connection pooling",
+      "Transactions",
+      "The N+1 query problem"
+    ]
+  },
+  "roadmap_note": "John, 1 Dec 2026: finish Streams, Interfaces, OOP, Records/new features first; database topics later."
 }

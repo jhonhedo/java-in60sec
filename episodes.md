@@ -24,10 +24,40 @@
 | 18 | try-with-resources | 48.4 s | `engine/shorts/ep18_twr.py` | episodes/ep18_try_with_resources/reel.mp4 | Ready (old style + safe margins) |
 | 19 | 3 rules to use Java streams correctly | 52.0 s | `engine/shorts/ep19_stream_rules.py` | episodes/ep19_stream_rules/reel.mp4 | Ready (old style + safe margins) |
 
-## Topic backlog
-- `static` explained with memory
-- Checked vs unchecked exceptions
-- Java Streams: lazy evaluation
+## Topic backlog (order set by John, 1 Dec 2026 — database topics come last)
+
+**1. Streams (finish)**
+- map vs flatMap
+- groupingBy: SQL GROUP BY in one line
+- reduce vs sum vs collect
+- Optional: stop returning null
+- Parallel streams: when they make it slower
+
+**2. Interfaces**
+- Interface vs abstract class
+- default methods and the diamond problem
+- Functional interfaces: what a lambda really is
+- Comparator.comparing().thenComparing()
+
+**3. OOP**
+- Pass-by-value: Java never passes by reference
+- Overloading vs overriding: which method runs?
+- Composition over inheritance
+- Encapsulation: why fields should be private
+
+**4. Records & new Java features**
+- Records in Java
+- Sealed classes
+- Pattern matching for switch
+- Text blocks and var
+- Virtual threads (Project Loom)
+
+**5. Later: Database**
+- JDBC basics
+- Connection pooling
+- Transactions
+- The N+1 query problem
+
 
 ---
 
