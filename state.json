@@ -1,5 +1,5 @@
 {
-  "next_episode": 19,
+  "next_episode": 20,
   "backlog": [
     "Interface vs abstract class",
     "Optional: stop returning null",
@@ -25,7 +25,8 @@
     "static explained with memory",
     "Checked vs unchecked exceptions",
     "Java Streams: lazy evaluation",
-    "try-with-resources"
+    "try-with-resources",
+    "3 rules to use Java streams correctly"
   ],
   "longform": {
     "done": [

@@ -22,6 +22,7 @@
 | 16 | Checked vs unchecked exceptions | 44.5 s | `engine/shorts/ep16_exceptions.py` | episodes/ep16_checked_vs_unchecked/reel.mp4 | Ready (old style + safe margins) |
 | 17 | Java Streams: lazy evaluation | 45.0 s | `engine/shorts/ep17_lazy.py` | episodes/ep17_streams_lazy/reel.mp4 | Ready (old style + safe margins) |
 | 18 | try-with-resources | 48.4 s | `engine/shorts/ep18_twr.py` | episodes/ep18_try_with_resources/reel.mp4 | Ready (old style + safe margins) |
+| 19 | 3 rules to use Java streams correctly | 52.0 s | `engine/shorts/ep19_stream_rules.py` | episodes/ep19_stream_rules/reel.mp4 | Ready (old style + safe margins) |
 
 ## Topic backlog
 - `static` explained with memory
@@ -573,6 +574,39 @@ try-with-resources fixes it 👇
 (Real output, JDK 21.)
 
 #java #javaprogramming #javadeveloper #coding #programming #learnjava #javainterview #softwareengineer #trywithresources #exceptionhandling #jdbc #backenddeveloper #techreels #codingreels
+```
+
+## Ep 19 — 3 rules to use Java streams correctly
+- **Look:** old style + safe margins · **Length:** 52.0 s · **Module:** `engine/shorts/ep19_stream_rules.py`
+- **Files:** `episodes/ep19_stream_rules/` (reel.mp4, voice.mp3, script.txt, caption.md, code/)
+- Real data (JDK 21, 2 CPUs): Reuse.java prints 3 then IllegalStateException: stream has already been operated upon or closed; SideEffect.java parallel forEach(out::add) sizes 77,173 / 92,859 / 93,969 / 97,864 / 98,742; toList() 100,000 in 5/5 runs.
+
+**Script (Om, eleven_v4):**
+In Java, this stream printed three. Then the very next line crashed. Here are three rules to use streams correctly, every time.
+Rule one: a stream works only once. Call count twice, and you get IllegalStateException: stream has already been operated upon or closed. Need it again? Create a new stream.
+Rule two: don't add to an outside list inside forEach. We did it with a parallel stream and a hundred thousand numbers. Five runs, five wrong sizes, from seventy seven thousand to ninety eight thousand. Elements just disappeared. Use toList or collect instead: a hundred thousand, every time.
+Rule three: always end with a terminal operation. Without one, nothing runs at all.
+Streams are single use, side effect free, and need a terminal operation. Follow for more Java in sixty seconds!
+
+**Caption:**
+```
+In Java, this stream printed 3… then the very next line crashed. 💥
+
+3 rules to use streams correctly, every time 👇
+
+1️⃣ A stream works ONLY ONCE. Call count() twice → IllegalStateException: "stream has already been operated upon or closed". Need it again? Create a new stream.
+2️⃣ Don't add to an outside list inside forEach. Parallel stream, 100,000 numbers, 5 real runs: 77,173 · 92,859 · 93,969 · 97,864 · 98,742. Elements lost. Use toList() or collect(): 100,000 every time.
+3️⃣ Always end with a terminal operation. Without one, nothing runs at all.
+
+✅ Single use. No side effects. Terminal op at the end.
+
+💬 Which rule have you broken before? 😅
+📌 Save this for your next Java interview
+➡️ Follow @java.in60sec for Java in 60 seconds
+
+(Real runs, JDK 21.)
+
+#java #javaprogramming #javadeveloper #coding #programming #learnjava #javainterview #softwareengineer #javastreams #streamapi #java8 #cleancode #backenddeveloper #techreels #codingreels
 ```
 
 ---

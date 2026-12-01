@@ -1,0 +1,3 @@
+3
+Exception in thread "main" java.lang.IllegalStateException: stream has already been operated upon or closed
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:229)

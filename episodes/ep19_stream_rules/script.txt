@@ -1,0 +1,5 @@
+In Java, this stream printed three. Then the very next line crashed. Here are three rules to use streams correctly, every time.
+Rule one: a stream works only once. Call count twice, and you get IllegalStateException: stream has already been operated upon or closed. Need it again? Create a new stream.
+Rule two: don't add to an outside list inside forEach. We did it with a parallel stream and a hundred thousand numbers. Five runs, five wrong sizes, from seventy seven thousand to ninety eight thousand. Elements just disappeared. Use toList or collect instead: a hundred thousand, every time.
+Rule three: always end with a terminal operation. Without one, nothing runs at all.
+Streams are single use, side effect free, and need a terminal operation. Follow for more Java in sixty seconds!

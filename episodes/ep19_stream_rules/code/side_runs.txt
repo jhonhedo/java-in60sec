@@ -1,0 +1,10 @@
+forEach + add: size = 77173
+toList(): size = 100000
+forEach + add: size = 92859
+toList(): size = 100000
+forEach + add: size = 93969
+toList(): size = 100000
+forEach + add: size = 97864
+toList(): size = 100000
+forEach + add: size = 98742
+toList(): size = 100000
