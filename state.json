@@ -111,8 +111,8 @@
       "@SpringBootApplication = 3 annotations"
     ],
     "backlog": [
-      "@Component vs @Bean",
       "How Spring Boot starts (SpringApplication.run)",
+      "@Component vs @Bean",
       "@Autowired: field vs constructor injection",
       "@RestController vs @Controller",
       "application.properties vs yml + profiles",

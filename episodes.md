@@ -651,7 +651,7 @@ Folders: `interview/iqNN_*`, `springboot/sbNN_*`. Spring Boot reels (John, 1 Dec
 | SB 01 | Spring Boot | @SpringBootApplication = 3 annotations | 28.5 s | `engine/shorts/sb01_springbootapp.py` | Ready |
 
 **Interview backlog:** HashMap vs ConcurrentHashMap vs Hashtable · final / finally / finalize · == vs equals on Integer (cache) · Why is main static? · String vs StringBuilder vs StringBuffer · Can a constructor be private? · Abstract class with a constructor?
-**Spring Boot backlog:** @Component vs @Bean · How Spring Boot starts (SpringApplication.run) · @Autowired: field vs constructor injection · @RestController vs @Controller · application.properties vs yml + profiles · Bean scopes: singleton vs prototype · @Transactional pitfalls
+**Spring Boot backlog:** How Spring Boot starts (SpringApplication.run) · @Component vs @Bean · @Autowired: field vs constructor injection · @RestController vs @Controller · application.properties vs yml + profiles · Bean scopes: singleton vs prototype · @Transactional pitfalls
 
 ---
 
