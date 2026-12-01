@@ -1,6 +1,6 @@
 # Java.in60sec — Episode Log
 
-**Shorts style (from Ep 15, 30 Nov 2026):** the old Ep 1–3 look only (navy, code panel, Run/console, diagram, caption pill, THE RULE card), with Instagram safe margins: header pushed down (dy=230), caption pill at y=1500, all text between y=250 and y=1560, lower-right kept clear of the icons. Look 2 (Ep 13–14) is dropped. Technical scripts with a strong hook for freshers and experienced devs; no story-led scripts. No ElevenLabs credit line needed (Starter plan). Build: `engine/shorts/make.sh <module> <duration> <voice.mp3> <out.mp4>`.
+**Shorts style (from Ep 15, 30 Nov 2026):** the old Ep 1–3 look only (navy, code panel, Run/console, diagram, caption pill, THE RULE card), with Instagram safe margins: header pushed down (dy=230), caption pill at y=1500, all text between y=250 and y=1560, lower-right kept clear of the icons. Look 2 (Ep 13–14) is dropped. Technical scripts with a strong hook for freshers and experienced devs, and **the hook's first line always says "Java"** (from Ep 17, John 1 Dec 2026); no story-led scripts. No ElevenLabs credit line needed (Starter plan). Build: `engine/shorts/make.sh <module> <duration> <voice.mp3> <out.mp4>`.
 
 | # | Topic | Length | Engine module | Video file | Status |
 |---|-------|--------|---------------|------------|--------|
