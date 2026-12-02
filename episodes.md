@@ -677,7 +677,7 @@ map vs flatMap 👇
 
 ---
 
-# Daily tracks (from 1 Dec 2026): 1 Java + 1 Java interview + 1 Spring Boot, each ≤ 30 s for interview/Spring Boot
+# Daily tracks (from 1 Dec 2026): 1 Java + 1 Java interview (≤ 30 s) + 1 Spring Boot (up to 60 s from SB 03, John 2 Dec 2026: explanations were too short)
 Same old look + safe margins. Interview reels: amber "INTERVIEW Q" tag. Spring Boot reels: green "SPRING BOOT" tag (#6DB33F).
 Folders: `interview/iqNN_*`, `springboot/sbNN_*`. Spring Boot reels (John, 1 Dec 2026): no running code. Explain how it works + the interview answer, with diagrams and real Spring Boot source/docs from GitHub (tag noted per reel) where it helps.
 
