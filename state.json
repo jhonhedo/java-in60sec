@@ -90,7 +90,7 @@
     ]
   },
   "roadmap_note": "John, 1 Dec 2026: finish Streams, Interfaces, OOP, Records/new features first; database topics later.",
-  "daily_plan": "3 videos/day: 1 Java (roadmap) + 1 Java interview (<=30s) + 1 Spring Boot (up to 60s, fuller explanation)",
+  "daily_plan": "3 videos/day: 1 Java (roadmap) + 1 Java interview (<=30s) + 1 Spring Boot (up to 50s, fuller explanation)",
   "interview": {
     "next": 2,
     "done": [
@@ -120,6 +120,6 @@
       "@Transactional pitfalls"
     ],
     "style": "No running code: explain how it works + interview answer; cite real Spring source/docs",
-    "length": "up to 60 s (from SB 03)"
+    "length": "up to 50 s (from SB 03)"
   }
 }
