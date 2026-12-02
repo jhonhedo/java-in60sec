@@ -1,0 +1,6 @@
+In Java Spring Boot, one line, SpringApplication dot run, starts your whole app. Here's what actually happens.
+First, it prepares the environment: your properties and active profiles.
+It prints the banner, then creates the application context.
+Then the big step: refresh. It scans your components, applies auto configuration, creates every bean, and starts embedded Tomcat.
+Finally, it calls your runners, and the app is ready.
+Interview answer: environment, context, refresh, runners. Follow for more Java in sixty seconds!

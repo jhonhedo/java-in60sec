@@ -6,7 +6,7 @@ HDY = 230      # header offset into the safe area
 CAP_Y = 1500   # caption pill
 S0 = 470       # first content row below the header
 
-def panel(c, top, fname, lines, a, fs=30, lh=56, hl=None, hl_col=None, typed=None, t=0.0, start_line=1):
+def panel(c, top, fname, lines, a, fs=30, lh=56, hl=None, hl_col=None, typed=None, t=0.0, start_line=1, numbers=None):
     """Static (or typed) code panel. lines: list of token lists. hl: (line, prefix_text, word).
     typed: list of (t0, t1) per line -> characters appear over that range."""
     if a <= 0: return top
@@ -22,7 +22,7 @@ def panel(c, top, fname, lines, a, fs=30, lh=56, hl=None, hl_col=None, typed=Non
             r = typed[i]
             if t < r[0]: continue
             n = int(len(txt(toks)) * prog(t, *r) + 1e-6)
-        text(c, str(i + start_line), 104 if start_line < 10 else 112, y, F(MONO_R, fs - 5), MUTED, a, 'r')
+        text(c, str(numbers[i]) if numbers else str(i + start_line), 104 if (start_line < 10 and not numbers) else 116, y, F(MONO_R, fs - 5), MUTED, a, 'r')
         x = tokens_draw(c, toks, n, 132, y, fm, a)
         if typed and n < len(txt(toks)) and int(t * 4) % 2 == 0: rrect(c, x + 3, y - fs + 2, x + 7, y + 8, 2, P(POOL, a))
     if hl:

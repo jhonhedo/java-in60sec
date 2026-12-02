@@ -1,0 +1,3 @@
+map:     [[om, john], [ravi, sam]]  size = 2
+flatMap: [om, john, ravi, sam]  size = 4
+map(List::stream) element: Head

@@ -1,0 +1,7 @@
+In Java, map gave me a list of lists. flatMap gave me one clean list. What's the difference?
+Two teams: om and john, ravi and sam.
+map turns each element into exactly one result. Two teams in, two lists out. Size two.
+flatMap turns each element into a stream, then flattens all those streams into one. Two teams in, four names out. Size four.
+Rule of thumb: one to one, use map. One to many, use flatMap.
+Classic uses: orders to items, users to roles, lines to words.
+map keeps the shape. flatMap flattens it. Follow for more Java in sixty seconds!

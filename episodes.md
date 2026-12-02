@@ -23,6 +23,7 @@
 | 17 | Java Streams: lazy evaluation | 45.0 s | `engine/shorts/ep17_lazy.py` | episodes/ep17_streams_lazy/reel.mp4 | Ready (old style + safe margins) |
 | 18 | try-with-resources | 48.4 s | `engine/shorts/ep18_twr.py` | episodes/ep18_try_with_resources/reel.mp4 | Ready (old style + safe margins) |
 | 19 | 3 rules to use Java streams correctly | 52.0 s | `engine/shorts/ep19_stream_rules.py` | episodes/ep19_stream_rules/reel.mp4 | Ready (old style + safe margins) |
+| 20 | map vs flatMap | 41.3 s | `engine/shorts/ep20_flatmap.py` | episodes/ep20_map_vs_flatmap/reel.mp4 | Ready (old style + safe margins) |
 
 ## Topic backlog (order set by John, 1 Dec 2026 — database topics come last)
 
@@ -639,6 +640,41 @@ In Java, this stream printed 3… then the very next line crashed. 💥
 #java #javaprogramming #javadeveloper #coding #programming #learnjava #javainterview #softwareengineer #javastreams #streamapi #java8 #cleancode #backenddeveloper #techreels #codingreels
 ```
 
+## Ep 20 — map vs flatMap
+- **Look:** old style + safe margins · **Length:** 41.3 s · **Module:** `engine/shorts/ep20_flatmap.py`
+- Real data (FlatMap.java, JDK 21): map → [[om, john], [ravi, sam]] size 2; flatMap → [om, john, ravi, sam] size 4.
+
+**Script (Om, eleven_v4):**
+In Java, map gave me a list of lists. flatMap gave me one clean list. What's the difference?
+Two teams: om and john, ravi and sam.
+map turns each element into exactly one result. Two teams in, two lists out. Size two.
+flatMap turns each element into a stream, then flattens all those streams into one. Two teams in, four names out. Size four.
+Rule of thumb: one to one, use map. One to many, use flatMap.
+Classic uses: orders to items, users to roles, lines to words.
+map keeps the shape. flatMap flattens it. Follow for more Java in sixty seconds!
+
+**Caption:**
+```
+In Java, map gave me a list of lists. flatMap gave me one clean list. 🤯
+
+map vs flatMap 👇
+
+🔸 map: one element → exactly one result. 2 teams in → [[om, john], [ravi, sam]], size = 2
+🔸 flatMap: one element → a stream, then everything is flattened. 2 teams in → [om, john, ravi, sam], size = 4
+🔸 Rule of thumb: 1 → 1 = map. 1 → many = flatMap
+🔸 Classic uses: orders → items, users → roles, lines → words
+
+✅ map keeps the shape. flatMap flattens it.
+
+💬 Where did you last need flatMap?
+📌 Save this for your next Java interview
+➡️ Follow @java.in60sec for Java in 60 seconds
+
+(Real output, JDK 21.)
+
+#java #javaprogramming #javadeveloper #coding #programming #learnjava #javainterview #softwareengineer #javastreams #flatmap #streamapi #backenddeveloper #techreels #codingreels
+```
+
 ---
 
 # Daily tracks (from 1 Dec 2026): 1 Java + 1 Java interview + 1 Spring Boot, each ≤ 30 s for interview/Spring Boot
@@ -649,9 +685,10 @@ Folders: `interview/iqNN_*`, `springboot/sbNN_*`. Spring Boot reels (John, 1 Dec
 |---|---|---|---|---|---|
 | IQ 01 | Interview | Can you override a static method? | 31.0 s | `engine/shorts/iq01_static_override.py` | Ready |
 | SB 01 | Spring Boot | @SpringBootApplication = 3 annotations | 28.5 s | `engine/shorts/sb01_springbootapp.py` | Ready |
+| SB 02 | Spring Boot | How Spring Boot actually starts (SpringApplication.run) | 34.5 s | `engine/shorts/sb02_how_boot_starts.py` | Ready |
 
 **Interview backlog:** HashMap vs ConcurrentHashMap vs Hashtable · final / finally / finalize · == vs equals on Integer (cache) · Why is main static? · String vs StringBuilder vs StringBuffer · Can a constructor be private? · Abstract class with a constructor?
-**Spring Boot backlog:** How Spring Boot starts (SpringApplication.run) · @Component vs @Bean · @Autowired: field vs constructor injection · @RestController vs @Controller · application.properties vs yml + profiles · Bean scopes: singleton vs prototype · @Transactional pitfalls
+**Spring Boot backlog:** @Component vs @Bean · @Autowired: field vs constructor injection · @RestController vs @Controller · application.properties vs yml + profiles · Bean scopes: singleton vs prototype · @Transactional pitfalls
 
 ---
 

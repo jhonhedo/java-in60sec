@@ -1,7 +1,6 @@
 {
-  "next_episode": 20,
+  "next_episode": 21,
   "backlog": [
-    "map vs flatMap",
     "groupingBy: SQL GROUP BY in one line",
     "reduce vs sum vs collect",
     "Optional: stop returning null",
@@ -43,7 +42,8 @@
     "Checked vs unchecked exceptions",
     "Java Streams: lazy evaluation",
     "try-with-resources",
-    "3 rules to use Java streams correctly"
+    "3 rules to use Java streams correctly",
+    "map vs flatMap"
   ],
   "longform": {
     "done": [
@@ -106,12 +106,12 @@
     ]
   },
   "springboot": {
-    "next": 2,
+    "next": 3,
     "done": [
-      "@SpringBootApplication = 3 annotations"
+      "@SpringBootApplication = 3 annotations",
+      "How Spring Boot starts (SpringApplication.run)"
     ],
     "backlog": [
-      "How Spring Boot starts (SpringApplication.run)",
       "@Component vs @Bean",
       "@Autowired: field vs constructor injection",
       "@RestController vs @Controller",
