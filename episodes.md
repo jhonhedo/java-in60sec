@@ -685,7 +685,7 @@ Folders: `interview/iqNN_*`, `springboot/sbNN_*`. Spring Boot reels (John, 1 Dec
 |---|---|---|---|---|---|
 | IQ 01 | Interview | Can you override a static method? | 31.0 s | `engine/shorts/iq01_static_override.py` | Ready |
 | SB 01 | Spring Boot | @SpringBootApplication = 3 annotations | 28.5 s | `engine/shorts/sb01_springbootapp.py` | Ready |
-| SB 02 | Spring Boot | How Spring Boot actually starts (SpringApplication.run) | 34.5 s | `engine/shorts/sb02_how_boot_starts.py` | Ready |
+| SB 02 | Spring Boot | How Spring Boot actually starts (SpringApplication.run) | 52.5 s (v2, redone longer) | `engine/shorts/sb02v2_how_boot_starts.py` | Ready |
 
 **Interview backlog:** HashMap vs ConcurrentHashMap vs Hashtable · final / finally / finalize · == vs equals on Integer (cache) · Why is main static? · String vs StringBuilder vs StringBuffer · Can a constructor be private? · Abstract class with a constructor?
 **Spring Boot backlog:** @Component vs @Bean · @Autowired: field vs constructor injection · @RestController vs @Controller · application.properties vs yml + profiles · Bean scopes: singleton vs prototype · @Transactional pitfalls
