@@ -1,0 +1,6 @@
+Java interview question: HashMap, Hashtable, or ConcurrentHashMap. What's the difference?
+HashMap: fast, not thread safe, and it allows one null key.
+Hashtable: thread safe, but it locks the whole map on every call. It's legacy.
+ConcurrentHashMap: thread safe, locks only the bucket it writes to, and reads never block.
+Bonus: put a null key in Hashtable or ConcurrentHashMap, and you get a NullPointerException.
+Answer: one thread, HashMap. Many threads, ConcurrentHashMap. Follow for more Java in sixty seconds!

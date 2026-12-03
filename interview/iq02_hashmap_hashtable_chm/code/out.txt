@@ -1,0 +1,3 @@
+HashMap: ok, size = 1
+Hashtable: NullPointerException
+ConcurrentHashMap: NullPointerException

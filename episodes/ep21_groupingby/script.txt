@@ -1,0 +1,7 @@
+In Java, this SQL query takes one line. So does this stream. Group employees by department, and count them.
+groupingBy takes a key, here the department, and drops every employee into that department's bucket.
+Add counting, and you get: Sales two, HR one, IT two.
+Swap the second collector, and the same line gives you names per department, or the average salary.
+Need sorted keys? Pass TreeMap colon colon new. HR, IT, Sales, in order.
+And notice the default order. groupingBy uses a HashMap, so never rely on it.
+groupingBy is GROUP BY for streams. Follow for more Java in sixty seconds!

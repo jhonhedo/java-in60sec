@@ -24,6 +24,7 @@
 | 18 | try-with-resources | 48.4 s | `engine/shorts/ep18_twr.py` | episodes/ep18_try_with_resources/reel.mp4 | Ready (old style + safe margins) |
 | 19 | 3 rules to use Java streams correctly | 52.0 s | `engine/shorts/ep19_stream_rules.py` | episodes/ep19_stream_rules/reel.mp4 | Ready (old style + safe margins) |
 | 20 | map vs flatMap | 41.3 s | `engine/shorts/ep20_flatmap.py` | episodes/ep20_map_vs_flatmap/reel.mp4 | Ready (old style + safe margins) |
+| 21 | groupingBy: SQL GROUP BY in one line | 40.6 s | `engine/shorts/ep21_groupingby.py` | episodes/ep21_groupingby/reel.mp4 | Ready (old style + safe margins) |
 
 ## Topic backlog (order set by John, 1 Dec 2026 — database topics come last)
 
@@ -675,6 +676,41 @@ map vs flatMap 👇
 #java #javaprogramming #javadeveloper #coding #programming #learnjava #javainterview #softwareengineer #javastreams #flatmap #streamapi #backenddeveloper #techreels #codingreels
 ```
 
+## Ep 21 — groupingBy: SQL GROUP BY in one line
+- **Look:** old style + safe margins · **Length:** 40.6 s · **Module:** `engine/shorts/ep21_groupingby.py`
+- Real data (Group.java, JDK 21): counting {Sales=2, HR=1, IT=2}; mapping {Sales=[sam, ana], HR=[ravi], IT=[om, john]}; TreeMap + averagingInt {HR=50.0, IT=85.0, Sales=65.0}.
+
+**Script (Om, eleven_v4):**
+In Java, this SQL query takes one line. So does this stream. Group employees by department, and count them.
+groupingBy takes a key, here the department, and drops every employee into that department's bucket.
+Add counting, and you get: Sales two, HR one, IT two.
+Swap the second collector, and the same line gives you names per department, or the average salary.
+Need sorted keys? Pass TreeMap colon colon new. HR, IT, Sales, in order.
+And notice the default order. groupingBy uses a HashMap, so never rely on it.
+groupingBy is GROUP BY for streams. Follow for more Java in sixty seconds!
+
+**Caption:**
+```
+In Java, this SQL query takes one line. So does this stream. 🤯
+
+groupingBy = GROUP BY for streams 👇
+
+🔸 groupingBy(Emp::dept, counting()) → {Sales=2, HR=1, IT=2}
+🔸 Swap the second collector: mapping(Emp::name, toList()) → {Sales=[sam, ana], HR=[ravi], IT=[om, john]}
+🔸 Need sorted keys? Pass TreeMap::new → {HR=50.0, IT=85.0, Sales=65.0} (average salary)
+🔸 Default is a HashMap, so the order is NOT guaranteed
+
+✅ groupingBy(key, downstream collector) is GROUP BY in one line.
+
+💬 What's your most-used collector?
+📌 Save this for your next Java interview
+➡️ Follow @java.in60sec for Java in 60 seconds
+
+(Real output, JDK 21.)
+
+#java #javaprogramming #javadeveloper #coding #programming #learnjava #javainterview #softwareengineer #javastreams #collectors #groupingby #sql #backenddeveloper #techreels #codingreels
+```
+
 ---
 
 # Daily tracks (from 1 Dec 2026): 1 Java + 1 Java interview (≤ 30 s) + 1 Spring Boot (up to 50 s from SB 03, John 2 Dec 2026: explanations were too short)
@@ -684,10 +720,11 @@ Folders: `interview/iqNN_*`, `springboot/sbNN_*`. Spring Boot reels (John, 1 Dec
 | # | Track | Topic | Length | Module | Status |
 |---|---|---|---|---|---|
 | IQ 01 | Interview | Can you override a static method? | 31.0 s | `engine/shorts/iq01_static_override.py` | Ready |
+| IQ 02 | Interview | HashMap vs Hashtable vs ConcurrentHashMap | 33.5 s | `engine/shorts/iq02_maps.py` | Ready |
 | SB 01 | Spring Boot | @SpringBootApplication = 3 annotations | 28.5 s | `engine/shorts/sb01_springbootapp.py` | Ready |
 | SB 02 | Spring Boot | How Spring Boot actually starts (SpringApplication.run) | 52.5 s (v2, redone longer) | `engine/shorts/sb02v2_how_boot_starts.py` | Ready |
 
-**Interview backlog:** HashMap vs ConcurrentHashMap vs Hashtable · final / finally / finalize · == vs equals on Integer (cache) · Why is main static? · String vs StringBuilder vs StringBuffer · Can a constructor be private? · Abstract class with a constructor?
+**Interview backlog:** final / finally / finalize · == vs equals on Integer (cache) · Why is main static? · String vs StringBuilder vs StringBuffer · Can a constructor be private? · Abstract class with a constructor?
 **Spring Boot backlog:** @Component vs @Bean · @Autowired: field vs constructor injection · @RestController vs @Controller · application.properties vs yml + profiles · Bean scopes: singleton vs prototype · @Transactional pitfalls
 
 ---

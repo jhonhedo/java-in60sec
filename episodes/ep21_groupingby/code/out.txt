@@ -1,0 +1,3 @@
+{Sales=2, HR=1, IT=2}
+{Sales=[sam, ana], HR=[ravi], IT=[om, john]}
+{HR=50.0, IT=85.0, Sales=65.0}

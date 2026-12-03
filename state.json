@@ -1,7 +1,6 @@
 {
-  "next_episode": 21,
+  "next_episode": 22,
   "backlog": [
-    "groupingBy: SQL GROUP BY in one line",
     "reduce vs sum vs collect",
     "Optional: stop returning null",
     "Parallel streams: when they make it slower",
@@ -43,7 +42,8 @@
     "Java Streams: lazy evaluation",
     "try-with-resources",
     "3 rules to use Java streams correctly",
-    "map vs flatMap"
+    "map vs flatMap",
+    "groupingBy: SQL GROUP BY in one line"
   ],
   "longform": {
     "done": [
@@ -92,12 +92,12 @@
   "roadmap_note": "John, 1 Dec 2026: finish Streams, Interfaces, OOP, Records/new features first; database topics later.",
   "daily_plan": "3 videos/day: 1 Java (roadmap) + 1 Java interview (<=30s) + 1 Spring Boot (up to 50s, fuller explanation)",
   "interview": {
-    "next": 2,
+    "next": 3,
     "done": [
-      "Can you override a static method?"
+      "Can you override a static method?",
+      "HashMap vs Hashtable vs ConcurrentHashMap"
     ],
     "backlog": [
-      "HashMap vs ConcurrentHashMap vs Hashtable",
       "final / finally / finalize",
       "Why is main static?",
       "String vs StringBuilder vs StringBuffer",
