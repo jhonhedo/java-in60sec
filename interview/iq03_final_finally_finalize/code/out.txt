@@ -1,0 +1,2 @@
+finally runs, even after return
+result = 1

@@ -25,6 +25,7 @@
 | 19 | 3 rules to use Java streams correctly | 52.0 s | `engine/shorts/ep19_stream_rules.py` | episodes/ep19_stream_rules/reel.mp4 | Ready (old style + safe margins) |
 | 20 | map vs flatMap | 41.3 s | `engine/shorts/ep20_flatmap.py` | episodes/ep20_map_vs_flatmap/reel.mp4 | Ready (old style + safe margins) |
 | 21 | groupingBy: SQL GROUP BY in one line | 40.6 s | `engine/shorts/ep21_groupingby.py` | episodes/ep21_groupingby/reel.mp4 | Ready (old style + safe margins) |
+| 22 | reduce vs sum vs collect | 47.0 s | `engine/shorts/ep22_reduce.py` | episodes/ep22_reduce_sum_collect/reel.mp4 | Ready (old style + safe margins) |
 
 ## Topic backlog (order set by John, 1 Dec 2026 — database topics come last)
 
@@ -711,6 +712,41 @@ groupingBy = GROUP BY for streams 👇
 #java #javaprogramming #javadeveloper #coding #programming #learnjava #javainterview #softwareengineer #javastreams #collectors #groupingby #sql #backenddeveloper #techreels #codingreels
 ```
 
+## Ep 22 — reduce vs sum vs collect
+- **Look:** old style + safe margins · **Length:** 47.0 s · **Module:** `engine/shorts/ep22_reduce.py`
+- Real data (Reduce.java, JDK 21, 3 runs): reduce/sum/collect = 15; reduce(10, Integer::sum) sequential 25, parallel 65 (same every run).
+
+**Script (Om, eleven_v4):**
+In Java, the same reduce gave me twenty five, and then sixty five. Only one word changed: parallel.
+First, three ways to add one to five. reduce with zero and Integer sum. mapToInt, then sum. Or collect with summingInt. All give fifteen.
+For plain numbers, mapToInt dot sum is the cleanest, and it avoids boxing.
+Now the trap. reduce takes an identity, the starting value. Give it ten instead of zero. Sequential: twenty five. Parallel: sixty five, because every chunk starts from ten again.
+The identity must change nothing: zero for sum, one for multiply.
+Use sum for numbers, collect for collections, and reduce only with a true identity. Follow for more Java in sixty seconds!
+
+**Caption:**
+```
+In Java, the same reduce gave me 25… and then 65. Only one word changed: parallel. 🤯
+
+reduce vs sum vs collect 👇
+
+🔸 reduce(0, Integer::sum), mapToInt().sum() and collect(summingInt(...)) all give 15
+🔸 For plain numbers, mapToInt().sum() is the cleanest, and it avoids boxing
+🔸 The trap: reduce(10, Integer::sum) → sequential 25, parallel 65 (3 of 3 runs)
+🔸 Why? In parallel, every chunk starts from the identity again
+🔸 The identity must change nothing: 0 for sum, 1 for multiply
+
+✅ sum for numbers, collect for collections, reduce only with a true identity.
+
+💬 Have you ever used reduce with a non-zero start?
+📌 Save this for your next Java interview
+➡️ Follow @java.in60sec for Java in 60 seconds
+
+(Real output, JDK 21.)
+
+#java #javaprogramming #javadeveloper #coding #programming #learnjava #javainterview #softwareengineer #javastreams #reduce #parallelstreams #backenddeveloper #techreels #codingreels
+```
+
 ---
 
 # Daily tracks (from 1 Dec 2026): 1 Java + 1 Java interview (≤ 30 s) + 1 Spring Boot (up to 50 s from SB 03, John 2 Dec 2026: explanations were too short)
@@ -723,9 +759,11 @@ Folders: `interview/iqNN_*`, `springboot/sbNN_*`. Spring Boot reels (John, 1 Dec
 | IQ 02 | Interview | HashMap vs Hashtable vs ConcurrentHashMap | 33.5 s | `engine/shorts/iq02_maps.py` | Ready |
 | SB 01 | Spring Boot | @SpringBootApplication = 3 annotations | 28.5 s | `engine/shorts/sb01_springbootapp.py` | Ready |
 | SB 02 | Spring Boot | How Spring Boot actually starts (SpringApplication.run) | 52.5 s (v2, redone longer) | `engine/shorts/sb02v2_how_boot_starts.py` | Ready |
+| IQ 03 | Interview | final vs finally vs finalize | 32.0 s | `engine/shorts/iq03_final_finally.py` | Ready |
+| SB 03 | Spring Boot | @Component vs @Bean (source: Spring Framework v6.2.1) | 48.7 s | `engine/shorts/sb03_component_bean.py` | Ready |
 
-**Interview backlog:** final / finally / finalize · == vs equals on Integer (cache) · Why is main static? · String vs StringBuilder vs StringBuffer · Can a constructor be private? · Abstract class with a constructor?
-**Spring Boot backlog:** @Component vs @Bean · @Autowired: field vs constructor injection · @RestController vs @Controller · application.properties vs yml + profiles · Bean scopes: singleton vs prototype · @Transactional pitfalls
+**Interview backlog:** == vs equals on Integer (cache) · Why is main static? · String vs StringBuilder vs StringBuffer · Can a constructor be private? · Abstract class with a constructor?
+**Spring Boot backlog:** @Autowired: field vs constructor injection · @RestController vs @Controller · application.properties vs yml + profiles · Bean scopes: singleton vs prototype · @Transactional pitfalls
 
 ---
 

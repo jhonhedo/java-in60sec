@@ -1,0 +1,5 @@
+Java interview question: final, finally, finalize. Three words, three different things.
+final is a keyword. A final variable can't be reassigned, a final method can't be overridden, and a final class can't be extended.
+finally is a block. It always runs after try, even after a return.
+finalize is a method the garbage collector might call. It's deprecated and marked for removal. Don't use it.
+Answer: keyword, block, dead method. Follow for more Java in sixty seconds!

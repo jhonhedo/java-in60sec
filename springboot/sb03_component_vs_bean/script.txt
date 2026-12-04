@@ -1,0 +1,6 @@
+In Java Spring Boot, at Component and at Bean both create beans. So when do you use which?
+At Component goes on your own class. Component scanning finds it at startup and creates one instance. At Service, at Repository and at Controller are all components too.
+At Bean goes on a method inside an at Configuration class. You write the code that creates the object, and Spring registers whatever you return.
+Use at Bean for classes you can't annotate, like ObjectMapper or a third party client, or when creating the object needs custom logic.
+Look at the source. Component targets a type. Bean targets a method.
+Interview answer: at Component is auto detected on your own class. At Bean is declared on a method, for code you don't own. Follow for more Java in sixty seconds!

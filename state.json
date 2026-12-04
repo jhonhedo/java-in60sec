@@ -1,7 +1,6 @@
 {
-  "next_episode": 22,
+  "next_episode": 23,
   "backlog": [
-    "reduce vs sum vs collect",
     "Optional: stop returning null",
     "Parallel streams: when they make it slower",
     "Interface vs abstract class",
@@ -92,13 +91,13 @@
   "roadmap_note": "John, 1 Dec 2026: finish Streams, Interfaces, OOP, Records/new features first; database topics later.",
   "daily_plan": "3 videos/day: 1 Java (roadmap) + 1 Java interview (<=30s) + 1 Spring Boot (up to 50s, fuller explanation)",
   "interview": {
-    "next": 3,
+    "next": 4,
     "done": [
       "Can you override a static method?",
-      "HashMap vs Hashtable vs ConcurrentHashMap"
+      "HashMap vs Hashtable vs ConcurrentHashMap",
+      "final / finally / finalize"
     ],
     "backlog": [
-      "final / finally / finalize",
       "Why is main static?",
       "String vs StringBuilder vs StringBuffer",
       "Can a constructor be private?",
@@ -106,13 +105,13 @@
     ]
   },
   "springboot": {
-    "next": 3,
+    "next": 4,
     "done": [
       "@SpringBootApplication = 3 annotations",
-      "How Spring Boot starts (SpringApplication.run)"
+      "How Spring Boot starts (SpringApplication.run)",
+      "@Component vs @Bean"
     ],
     "backlog": [
-      "@Component vs @Bean",
       "@Autowired: field vs constructor injection",
       "@RestController vs @Controller",
       "application.properties vs yml + profiles",

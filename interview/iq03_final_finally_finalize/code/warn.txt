@@ -1,0 +1,4 @@
+Finally.java:10: warning: [removal] finalize() in Object has been deprecated and marked for removal
+    @Override protected void finalize() { }
+                             ^
+1 warning

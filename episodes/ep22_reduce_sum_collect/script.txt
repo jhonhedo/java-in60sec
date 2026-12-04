@@ -1,0 +1,6 @@
+In Java, the same reduce gave me twenty five, and then sixty five. Only one word changed: parallel.
+First, three ways to add one to five. reduce with zero and Integer sum. mapToInt, then sum. Or collect with summingInt. All give fifteen.
+For plain numbers, mapToInt dot sum is the cleanest, and it avoids boxing.
+Now the trap. reduce takes an identity, the starting value. Give it ten instead of zero. Sequential: twenty five. Parallel: sixty five, because every chunk starts from ten again.
+The identity must change nothing: zero for sum, one for multiply.
+Use sum for numbers, collect for collections, and reduce only with a true identity. Follow for more Java in sixty seconds!
