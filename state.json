@@ -1,7 +1,6 @@
 {
-  "next_episode": 23,
+  "next_episode": 24,
   "backlog": [
-    "Optional: stop returning null",
     "Parallel streams: when they make it slower",
     "Interface vs abstract class",
     "default methods and the diamond problem",
@@ -105,14 +104,14 @@
     ]
   },
   "springboot": {
-    "next": 4,
+    "next": 5,
     "done": [
       "@SpringBootApplication = 3 annotations",
       "How Spring Boot starts (SpringApplication.run)",
-      "@Component vs @Bean"
+      "@Component vs @Bean",
+      "@Autowired: field vs constructor injection"
     ],
     "backlog": [
-      "@Autowired: field vs constructor injection",
       "@RestController vs @Controller",
       "application.properties vs yml + profiles",
       "Bean scopes: singleton vs prototype",

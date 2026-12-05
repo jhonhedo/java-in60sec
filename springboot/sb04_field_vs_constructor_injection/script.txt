@@ -1,0 +1,6 @@
+In Java Spring Boot, at Autowired on a field works. So why does every senior developer say use the constructor?
+Field injection: Spring sets the field with reflection after the object is created. The field can't be final, and in a plain unit test, new OrderService leaves it null.
+Constructor injection: dependencies come in through the constructor. Fields are final, the object is never half built, and tests just pass a mock.
+And you don't even need at Autowired. The Spring source says: if a class declares a single constructor, it will always be used, even if not annotated.
+Too many constructor parameters? That's a sign the class does too much.
+Interview answer: prefer constructor injection. Final fields, easy tests, no hidden dependencies. Follow for more Java in sixty seconds!

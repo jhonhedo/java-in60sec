@@ -1,0 +1,6 @@
+In Java, this one line threw a NullPointerException. findUser returned null, and nobody checked.
+Return Optional instead. Optional dot ofNullable wraps a value that might be missing.
+Now the caller can't forget. map to the name, then orElse guest. Missing user: guest. No exception.
+Trap one: orElse always runs its argument. The user was found, but fallback still got called. Use orElseGet, and fallback runs only when it's empty.
+Trap two: Optional dot of with null throws a NullPointerException. Use ofNullable when the value can be null.
+Return Optional from methods, don't use it for fields, and never call get without checking. Follow for more Java in sixty seconds!

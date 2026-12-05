@@ -1,0 +1,9 @@
+old way: NullPointerException
+guest
+unknown city
+orElse, user found:
+  fallback() called
+john
+orElseGet, user found:
+john
+Optional.of(null): NullPointerException
