@@ -3,8 +3,8 @@ import sys, io, contextlib, subprocess, re
 ep = sys.argv[1]
 EXTRA = {'heres':'HH IH R Z','its':'IH T S','thats':'DH AE T S','whats':'W AH T S','dont':'D OW N T','cant':'K AE N T','wont':'W OW N T',
  'maptoint':'M AE P T UW IH N T','summingint':'S AH M IH NG IH N T','finalize':'F AY N AH L AY Z','springboot':'S P R IH NG B UW T',
- 'objectmapper':'AA B JH EH K T M AE P ER','overridden':'OW V ER R IH D AH N','reassigned':'R IY AH S AY N D','classpath':'K L AE S P AE TH'}
-src = open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', 'align.py')).read()
+ 'objectmapper':'AA B JH EH K T M AE P ER','overridden':'OW V ER R IH D AH N','reassigned':'R IY AH S AY N D','classpath':'K L AE S P AE TH','findusers':'F AY N D Y UW Z ER Z','finduser':'F AY N D Y UW Z ER','ofnullable':'AH V N AH L AH B AH L','nullable':'N AH L AH B AH L','orelse':'AO R EH L S','orelseget':'AO R EH L S G EH T','nullpointerexception':'N AH L P OY N T ER IH K S EH P SH AH N','autowired':'AO T OW W AY ER D','orderservice':'AO R D ER S ER V AH S'}
+src = open('/home/claude/java-in60sec/engine/align.py').read()
 src = src.replace("'jvm': 'JH EY V IY EH M',", "'jvm': 'JH EY V IY EH M', " + ''.join(f"'{k}':'{v}'," for k, v in EXTRA.items()))
 def run(mp3, txt):
     buf = io.StringIO(); sys.argv = ['a', mp3, txt]

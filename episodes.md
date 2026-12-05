@@ -26,7 +26,7 @@
 | 20 | map vs flatMap | 41.3 s | `engine/shorts/ep20_flatmap.py` | episodes/ep20_map_vs_flatmap/reel.mp4 | Ready (old style + safe margins) |
 | 21 | groupingBy: SQL GROUP BY in one line | 40.6 s | `engine/shorts/ep21_groupingby.py` | episodes/ep21_groupingby/reel.mp4 | Ready (old style + safe margins) |
 | 22 | reduce vs sum vs collect | 47.0 s | `engine/shorts/ep22_reduce.py` | episodes/ep22_reduce_sum_collect/reel.mp4 | Ready (old style + safe margins) |
-| 23 | Optional: stop returning null | 43.5 s | `engine/shorts/ep23_optional.py` | episodes/ep23_optional/reel.mp4 | Ready (old style + safe margins) |
+| 23 | Optional: stop returning null | 42.9 s (v2) | `engine/shorts/ep23v2_optional.py` | episodes/ep23_optional/reel_v2.mp4 | Ready (v2: re-voiced, NullPointerException / orElse / orElseGet / ofNullable pronounced clearly) |
 
 ## Topic backlog (order set by John, 1 Dec 2026 — database topics come last)
 
@@ -749,7 +749,8 @@ reduce vs sum vs collect 👇
 ```
 
 ## Ep 23 — Optional: stop returning null
-- **Look:** old style + safe margins · **Length:** 43.5 s · **Module:** `engine/shorts/ep23_optional.py`
+- **Look:** old style + safe margins · **Length:** 43.5 s (v1), 42.9 s (v2) · **Module:** `engine/shorts/ep23_optional.py`; v2 `engine/shorts/ep23v2_optional.py`
+- **v2 (5 Dec 2026):** John flagged mispronounced NullPointerException / orElse / orElseGet. Re-voiced with them written as words (script_v2.txt); same visuals re-timed word by word (align/words_v1.txt → words_v2.txt). Post **reel_v2.mp4**.
 - Real data (Opt.java, JDK 21, 3 runs identical): old way NullPointerException; orElse("guest") → guest; orElse with user found still prints "fallback() called"; orElseGet doesn't; Optional.of(null) → NullPointerException.
 
 **Script (Om, eleven_v4):**
