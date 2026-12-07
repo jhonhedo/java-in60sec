@@ -1,0 +1,7 @@
+cores: 2
+1,000 items   sequential: 34 us
+1,000 items   parallel:   53 us
+iterate 1M    sequential: 9092 us
+iterate 1M    parallel:   34387 us
+range 20M     sequential: 18299 us
+range 20M     parallel:   10562 us

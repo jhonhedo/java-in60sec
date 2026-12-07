@@ -27,6 +27,7 @@
 | 21 | groupingBy: SQL GROUP BY in one line | 40.6 s | `engine/shorts/ep21_groupingby.py` | episodes/ep21_groupingby/reel.mp4 | Ready (old style + safe margins) |
 | 22 | reduce vs sum vs collect | 47.0 s | `engine/shorts/ep22_reduce.py` | episodes/ep22_reduce_sum_collect/reel.mp4 | Ready (old style + safe margins) |
 | 23 | Optional: stop returning null | 42.9 s (v2) | `engine/shorts/ep23v2_optional.py` | episodes/ep23_optional/reel_v2.mp4 | Ready (v2: re-voiced, NullPointerException / orElse / orElseGet / ofNullable pronounced clearly) |
+| 24 | Parallel streams: when they make it slower | 50.3 s | `engine/shorts/ep24_parallel.py` | episodes/ep24_parallel_streams_slower/reel.mp4 | Ready (old style + safe margins) |
 
 ## Topic backlog (order set by John, 1 Dec 2026 — database topics come last)
 
@@ -783,6 +784,40 @@ Optional: stop returning null 👇
 #java #javaprogramming #javadeveloper #coding #programming #learnjava #javainterview #softwareengineer #optional #nullpointerexception #java8 #backenddeveloper #techreels #codingreels
 ```
 
+## Ep 24 — Parallel streams: when they make it slower
+- **Look:** old style + safe margins · **Length:** 50.3 s · **Module:** `engine/shorts/ep24_parallel.py`
+- Real data (Par.java, JDK 21, 2 cores, median of 21 timed runs after 30 warm-ups; 3 runs in code/out_run1-3.txt, same direction every run). Shown: run 1 — iterate 1M 8,775 vs 25,506 µs; 1,000 items 35 vs 49 µs; range 20M 18,842 vs 10,814 µs.
+
+**Script (Om, eleven_v4):**
+In Java, I added one word, parallel, and my stream got three times slower. Here's why.
+Stream dot iterate, limit one million, then sum. Sequential: about nine milliseconds. Parallel: about twenty five. Iterate can't be split, because every element depends on the one before it.
+Small data loses too. A thousand numbers: thirty five microseconds sequential, forty nine parallel. Splitting the work and joining threads costs more than the work itself.
+Now a range of twenty million, with real work on each number. Sequential: nineteen milliseconds. Parallel: eleven. A range splits perfectly, so both cores help.
+Parallel pays off only with big data, an easy to split source like an array or a range, and no shared state.
+Measure first, then go parallel. Follow for more Java in sixty seconds!
+
+**Caption:**
+```
+In Java, I added one word, .parallel(), and my stream got 3× slower. Here's why. 🐢
+
+Parallel streams: when they make it slower 👇
+
+🔸 Stream.iterate(...).limit(1_000_000).sum() → sequential 8,775 µs, parallel 25,506 µs
+🔸 Why? iterate can't be split: every value depends on the one before it
+🔸 Small data loses too: 1,000 items → 35 µs sequential, 49 µs parallel. Splitting + joining threads costs more than the work
+🔸 Big + splittable wins: LongStream.rangeClosed(1, 20_000_000) → 18,842 µs sequential, 10,814 µs parallel
+
+✅ Parallel pays off only with big data, a splittable source (array, range) and no shared state. Measure first, then go parallel.
+
+💬 Have you ever had parallel make things slower?
+📌 Save this for your next Java interview
+➡️ Follow @java.in60sec for Java in 60 seconds
+
+(Real output, JDK 21, 2-core machine, median of 21 timed runs after warm-up. Your numbers will differ by machine, the direction won't.)
+
+#java #javaprogramming #javadeveloper #coding #programming #learnjava #javainterview #softwareengineer #javastreams #parallelstreams #performance #backenddeveloper #techreels #codingreels
+```
+
 ---
 
 # Daily tracks (from 1 Dec 2026): 1 Java + 1 Java interview (≤ 30 s) + 1 Spring Boot (up to 50 s from SB 03, John 2 Dec 2026: explanations were too short)
@@ -798,9 +833,10 @@ Folders: `interview/iqNN_*`, `springboot/sbNN_*`. Spring Boot reels (John, 1 Dec
 | IQ 03 | Interview | final vs finally vs finalize | 32.0 s | `engine/shorts/iq03_final_finally.py` | Ready |
 | SB 03 | Spring Boot | @Component vs @Bean (source: Spring Framework v6.2.1) | 48.7 s | `engine/shorts/sb03_component_bean.py` | Ready |
 | SB 04 | Spring Boot | @Autowired: field vs constructor injection (source: Autowired.java, Spring Framework v6.2.1) | 47.0 s | `engine/shorts/sb04_injection.py` | Ready |
+| SB 05 | Spring Boot | @RestController vs @Controller (source: RestController.java, Spring Framework v6.2.1) | 50.0 s (voice atempo 1.08) | `engine/shorts/sb05_restcontroller.py` | Ready |
 
 **Interview backlog:** == vs equals on Integer (cache) · Why is main static? · String vs StringBuilder vs StringBuffer · Can a constructor be private? · Abstract class with a constructor?
-**Spring Boot backlog:** @RestController vs @Controller · application.properties vs yml + profiles · Bean scopes: singleton vs prototype · @Transactional pitfalls
+**Spring Boot backlog:** application.properties vs yml + profiles · Bean scopes: singleton vs prototype · @Transactional pitfalls
 
 ---
 

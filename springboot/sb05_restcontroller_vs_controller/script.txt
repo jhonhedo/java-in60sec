@@ -1,0 +1,6 @@
+In Java Spring Boot, at Controller and at Rest Controller look almost the same. One returns a web page. The other returns JSON.
+At Controller is the classic MVC controller. Return the string home, and Spring looks for a view template called home, like home dot html.
+To send data instead, you add at Response Body. Now the return value is written straight into the HTTP response body, and Jackson turns your object into JSON.
+At Rest Controller saves you that step. Open the Spring source: Rest Controller is itself annotated with at Controller and at Response Body. That's all it is.
+Common bug: using at Controller for an API, and Spring tries to find a view instead of sending JSON.
+Interview answer: at Rest Controller equals at Controller plus at Response Body. Use at Controller for pages, and at Rest Controller for REST APIs. Follow for more Java in sixty seconds!

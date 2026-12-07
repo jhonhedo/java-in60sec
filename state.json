@@ -1,7 +1,6 @@
 {
-  "next_episode": 24,
+  "next_episode": 25,
   "backlog": [
-    "Parallel streams: when they make it slower",
     "Interface vs abstract class",
     "default methods and the diamond problem",
     "Functional interfaces: what a lambda really is",
@@ -104,15 +103,15 @@
     ]
   },
   "springboot": {
-    "next": 5,
+    "next": 6,
     "done": [
       "@SpringBootApplication = 3 annotations",
       "How Spring Boot starts (SpringApplication.run)",
       "@Component vs @Bean",
-      "@Autowired: field vs constructor injection"
+      "@Autowired: field vs constructor injection",
+      "@RestController vs @Controller"
     ],
     "backlog": [
-      "@RestController vs @Controller",
       "application.properties vs yml + profiles",
       "Bean scopes: singleton vs prototype",
       "@Transactional pitfalls"

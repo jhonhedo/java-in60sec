@@ -1,0 +1,6 @@
+In Java, I added one word, parallel, and my stream got three times slower. Here's why.
+Stream dot iterate, limit one million, then sum. Sequential: about nine milliseconds. Parallel: about twenty five. Iterate can't be split, because every element depends on the one before it.
+Small data loses too. A thousand numbers: thirty five microseconds sequential, forty nine parallel. Splitting the work and joining threads costs more than the work itself.
+Now a range of twenty million, with real work on each number. Sequential: nineteen milliseconds. Parallel: eleven. A range splits perfectly, so both cores help.
+Parallel pays off only with big data, an easy to split source like an array or a range, and no shared state.
+Measure first, then go parallel. Follow for more Java in sixty seconds!
