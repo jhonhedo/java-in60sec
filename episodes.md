@@ -28,6 +28,7 @@
 | 22 | reduce vs sum vs collect | 47.0 s | `engine/shorts/ep22_reduce.py` | episodes/ep22_reduce_sum_collect/reel.mp4 | Ready (old style + safe margins) |
 | 23 | Optional: stop returning null | 42.9 s (v2) | `engine/shorts/ep23v2_optional.py` | episodes/ep23_optional/reel_v2.mp4 | Ready (v2: re-voiced, NullPointerException / orElse / orElseGet / ofNullable pronounced clearly) |
 | 24 | Parallel streams: when they make it slower | 50.3 s | `engine/shorts/ep24_parallel.py` | episodes/ep24_parallel_streams_slower/reel.mp4 | Ready (old style + safe margins) |
+| 25 | Interface vs abstract class | 50.4 s | `engine/shorts/ep25_iface_abstract.py` | episodes/ep25_interface_vs_abstract_class/reel.mp4 | Ready (old style + safe margins) |
 
 ## Topic backlog (order set by John, 1 Dec 2026 — database topics come last)
 
@@ -818,6 +819,38 @@ Parallel streams: when they make it slower 👇
 #java #javaprogramming #javadeveloper #coding #programming #learnjava #javainterview #softwareengineer #javastreams #parallelstreams #performance #backenddeveloper #techreels #codingreels
 ```
 
+## Ep 25 — Interface vs abstract class
+- **Look:** old style + safe margins · **Length:** 50.4 s · **Module:** `engine/shorts/ep25_iface_abstract.py`
+- Real data (JDK 21): Shapes.java → "Account constructor runs", "receipt from interface", "balance = 30", "LIMIT = 100"; E1.java → "cannot assign a value to static final variable LIMIT"; E2.java (extends Account, Audit) → "error: '{' expected".
+
+**Script (Om, eleven_v4):**
+Java interview favourite: interface or abstract class? Most answers stop at "one is fully abstract". That's outdated.
+An abstract class is a real class. It can hold state, like a balance field, and it has a constructor. Create a Wallet, and the output shows: Account constructor runs.
+An interface can't hold state. Every field is public static final. Try to change LIMIT, and javac says: cannot assign a value to static final variable.
+Since Java eight, interfaces can have default methods with a body. So both can contain code.
+The real difference: a class extends only one class, but implements many interfaces. Extends Account comma Audit doesn't even compile.
+Rule: interface for a capability, like Payable. Abstract class for shared state, like Account. Follow for more Java in sixty seconds!
+
+**Caption:**
+```
+Java interview favourite: interface or abstract class? If your answer is "one is fully abstract", that's outdated. 👀
+
+🔸 Abstract class = a real class. It holds state (protected int balance) and has a constructor. new Wallet() prints "Account constructor runs"
+🔸 Interface = no state. Every field is public static final. Payable.LIMIT = 200 → javac: "cannot assign a value to static final variable LIMIT"
+🔸 Since Java 8, interfaces can have default methods with a body, so both can contain code
+🔸 The real difference: a class extends ONE class but implements MANY interfaces. "extends Account, Audit" → javac: error: '{' expected
+
+✅ Interface for a capability (Payable). Abstract class for shared state (Account).
+
+💬 How do you answer this one in interviews?
+📌 Save this for your next Java interview
+➡️ Follow @java.in60sec for Java in 60 seconds
+
+(Real output and real javac errors, JDK 21.)
+
+#java #javaprogramming #javadeveloper #oops #interface #abstractclass #javainterview #javainterviewquestions #coding #programming #learnjava #softwareengineer #backenddeveloper #techreels #codingreels
+```
+
 ---
 
 # Daily tracks (from 1 Dec 2026): 1 Java + 1 Java interview (≤ 30 s) + 1 Spring Boot (up to 50 s from SB 03, John 2 Dec 2026: explanations were too short)
@@ -834,9 +867,10 @@ Folders: `interview/iqNN_*`, `springboot/sbNN_*`. Spring Boot reels (John, 1 Dec
 | SB 03 | Spring Boot | @Component vs @Bean (source: Spring Framework v6.2.1) | 48.7 s | `engine/shorts/sb03_component_bean.py` | Ready |
 | SB 04 | Spring Boot | @Autowired: field vs constructor injection (source: Autowired.java, Spring Framework v6.2.1) | 47.0 s | `engine/shorts/sb04_injection.py` | Ready |
 | SB 05 | Spring Boot | @RestController vs @Controller (source: RestController.java, Spring Framework v6.2.1) | 50.0 s (voice atempo 1.08) | `engine/shorts/sb05_restcontroller.py` | Ready |
+| SB 06 | Spring Boot | application.properties vs yml + profiles (source: Spring Boot docs, Externalized Configuration) | 50.0 s (voice atempo 1.08) | `engine/shorts/sb06_config_profiles.py` | Ready |
 
 **Interview backlog:** == vs equals on Integer (cache) · Why is main static? · String vs StringBuilder vs StringBuffer · Can a constructor be private? · Abstract class with a constructor?
-**Spring Boot backlog:** application.properties vs yml + profiles · Bean scopes: singleton vs prototype · @Transactional pitfalls
+**Spring Boot backlog:** Bean scopes: singleton vs prototype · @Transactional pitfalls
 
 ---
 

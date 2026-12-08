@@ -1,0 +1,6 @@
+Java interview favourite: interface or abstract class? Most answers stop at "one is fully abstract". That's outdated.
+An abstract class is a real class. It can hold state, like a balance field, and it has a constructor. Create a Wallet, and the output shows: Account constructor runs.
+An interface can't hold state. Every field is public static final. Try to change LIMIT, and javac says: cannot assign a value to static final variable.
+Since Java eight, interfaces can have default methods with a body. So both can contain code.
+The real difference: a class extends only one class, but implements many interfaces. Extends Account comma Audit doesn't even compile.
+Rule: interface for a capability, like Payable. Abstract class for shared state, like Account. Follow for more Java in sixty seconds!

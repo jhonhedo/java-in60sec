@@ -1,0 +1,5 @@
+In Java Spring Boot, application dot properties or application dot yml? Same settings, different format, and one rule most people miss.
+Properties is flat: server dot port equals eight zero eight zero. YAML is nested: server, then port underneath, with indentation. Less repetition, but one wrong space breaks it.
+The rule, from the Spring Boot docs: if both formats are in the same location, properties takes precedence. So pick one format for the whole app.
+Now profiles. Add application dash dev and application dash prod. Set spring dot profiles dot active to prod, and Spring loads the prod file on top of the default. Profile specific files always override the others.
+Interview answer: same config, different format, properties wins if both exist. Profiles switch settings per environment, without changing code. Follow for more Java in sixty seconds!

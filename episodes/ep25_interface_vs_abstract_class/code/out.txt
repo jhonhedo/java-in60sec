@@ -1,0 +1,4 @@
+Account constructor runs
+receipt from interface
+balance = 30
+LIMIT = 100
