@@ -1,0 +1,6 @@
+In Java, this class doesn't compile. Two interfaces, one method name. Welcome to the diamond problem.
+Since Java eight, interfaces can have default methods. Flyer says fly. Swimmer says swim. Duck implements both.
+javac stops: types Flyer and Swimmer are incompatible. Duck inherits unrelated defaults for move.
+The fix: override move in Duck, and pick explicitly. Flyer dot super dot move, plus Swimmer dot super dot move. Output: fly and swim.
+One more rule: a class always wins. Robot extends Machine and implements Flyer. Machine says roll, so the output is roll, not fly.
+So: a class beats an interface, and if two interfaces clash, you must override. Follow for more Java in sixty seconds!

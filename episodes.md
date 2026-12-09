@@ -29,6 +29,7 @@
 | 23 | Optional: stop returning null | 42.9 s (v2) | `engine/shorts/ep23v2_optional.py` | episodes/ep23_optional/reel_v2.mp4 | Ready (v2: re-voiced, NullPointerException / orElse / orElseGet / ofNullable pronounced clearly) |
 | 24 | Parallel streams: when they make it slower | 50.3 s | `engine/shorts/ep24_parallel.py` | episodes/ep24_parallel_streams_slower/reel.mp4 | Ready (old style + safe margins) |
 | 25 | Interface vs abstract class | 50.4 s | `engine/shorts/ep25_iface_abstract.py` | episodes/ep25_interface_vs_abstract_class/reel.mp4 | Ready (old style + safe margins) |
+| 26 | default methods and the diamond problem | 49.5 s | `engine/shorts/ep26_diamond.py` | episodes/ep26_default_methods_diamond/reel.mp4 | Ready (old style + safe margins) |
 
 ## Topic backlog (order set by John, 1 Dec 2026 — database topics come last)
 
@@ -851,6 +852,38 @@ Java interview favourite: interface or abstract class? If your answer is "one is
 #java #javaprogramming #javadeveloper #oops #interface #abstractclass #javainterview #javainterviewquestions #coding #programming #learnjava #softwareengineer #backenddeveloper #techreels #codingreels
 ```
 
+## Ep 26 — default methods and the diamond problem
+- **Look:** old style + safe margins · **Length:** 49.5 s · **Module:** `engine/shorts/ep26_diamond.py`
+- Real data (JDK 21): bad/Duck.java → "types Flyer and Swimmer are incompatible; class Duck inherits unrelated defaults for move() from types Flyer and Swimmer"; fix/Duck.java → "fly and swim"; classwins/Robot.java → "roll".
+
+**Script (Om, eleven_v4):**
+In Java, this class doesn't compile. Two interfaces, one method name. Welcome to the diamond problem.
+Since Java eight, interfaces can have default methods. Flyer says fly. Swimmer says swim. Duck implements both.
+javac stops: types Flyer and Swimmer are incompatible. Duck inherits unrelated defaults for move.
+The fix: override move in Duck, and pick explicitly. Flyer dot super dot move, plus Swimmer dot super dot move. Output: fly and swim.
+One more rule: a class always wins. Robot extends Machine and implements Flyer. Machine says roll, so the output is roll, not fly.
+So: a class beats an interface, and if two interfaces clash, you must override. Follow for more Java in sixty seconds!
+
+**Caption:**
+```
+In Java, this class doesn't compile. Two interfaces, one method name. Welcome to the diamond problem. 💎
+
+🔸 Since Java 8, interfaces can have default methods. Flyer.move() → "fly", Swimmer.move() → "swim"
+🔸 class Duck implements Flyer, Swimmer { } → javac: "types Flyer and Swimmer are incompatible; class Duck inherits unrelated defaults for move() from types Flyer and Swimmer"
+🔸 Fix: override move() in Duck and pick explicitly: Flyer.super.move() + " and " + Swimmer.super.move() → output: fly and swim
+🔸 Rule 2: a class always wins. Robot extends Machine implements Flyer → Machine's move() → output: roll, not fly
+
+✅ Class beats interface. Two interfaces clash? You must override.
+
+💬 Did you know about X.super.method()?
+📌 Save this for your next Java interview
+➡️ Follow @java.in60sec for Java in 60 seconds
+
+(Real javac error and output, JDK 21.)
+
+#java #javaprogramming #javadeveloper #oops #interface #defaultmethods #diamondproblem #java8 #javainterview #coding #programming #softwareengineer #backenddeveloper #techreels #codingreels
+```
+
 ---
 
 # Daily tracks (from 1 Dec 2026): 1 Java + 1 Java interview (≤ 30 s) + 1 Spring Boot (up to 50 s from SB 03, John 2 Dec 2026: explanations were too short)
@@ -868,9 +901,10 @@ Folders: `interview/iqNN_*`, `springboot/sbNN_*`. Spring Boot reels (John, 1 Dec
 | SB 04 | Spring Boot | @Autowired: field vs constructor injection (source: Autowired.java, Spring Framework v6.2.1) | 47.0 s | `engine/shorts/sb04_injection.py` | Ready |
 | SB 05 | Spring Boot | @RestController vs @Controller (source: RestController.java, Spring Framework v6.2.1) | 50.0 s (voice atempo 1.08) | `engine/shorts/sb05_restcontroller.py` | Ready |
 | SB 06 | Spring Boot | application.properties vs yml + profiles (source: Spring Boot docs, Externalized Configuration) | 50.0 s (voice atempo 1.08) | `engine/shorts/sb06_config_profiles.py` | Ready |
+| SB 07 | Spring Boot | Bean scopes: singleton vs prototype (sources: Spring docs Bean Scopes; ConfigurableBeanFactory.java v6.2.1) | 50.0 s (voice atempo 1.015) | `engine/shorts/sb07_scopes.py` | Ready |
 
 **Interview backlog:** == vs equals on Integer (cache) · Why is main static? · String vs StringBuilder vs StringBuffer · Can a constructor be private? · Abstract class with a constructor?
-**Spring Boot backlog:** Bean scopes: singleton vs prototype · @Transactional pitfalls
+**Spring Boot backlog:** @Transactional pitfalls
 
 ---
 
