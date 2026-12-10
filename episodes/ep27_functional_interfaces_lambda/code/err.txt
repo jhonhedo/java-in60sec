@@ -1,0 +1,6 @@
+Discount.java:1: error: Unexpected @FunctionalInterface annotation
+@FunctionalInterface
+^
+  Discount is not a functional interface
+    multiple non-overriding abstract methods found in interface Discount
+1 error

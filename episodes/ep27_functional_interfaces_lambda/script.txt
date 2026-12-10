@@ -1,0 +1,6 @@
+In Java, a lambda is not an anonymous class. Same code, same result, but look at the class name.
+A functional interface has exactly one abstract method. Discount: apply, taking a price.
+Write it as an anonymous class, and javac creates a real file: Lam dollar one dot class. get Class prints Lam dollar one.
+Now as a lambda: price arrow price minus ten. Both return ninety. But there's no class file. javap shows a private static method: lambda dollar main dollar zero. At runtime, the JVM builds a hidden class: Lam dollar dollar Lambda.
+At Functional Interface turns the rule into a compile check. Add a second abstract method, and javac says: multiple non overriding abstract methods found.
+So a lambda is a function for an interface with one abstract method. Follow for more Java in sixty seconds!

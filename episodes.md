@@ -30,6 +30,7 @@
 | 24 | Parallel streams: when they make it slower | 50.3 s | `engine/shorts/ep24_parallel.py` | episodes/ep24_parallel_streams_slower/reel.mp4 | Ready (old style + safe margins) |
 | 25 | Interface vs abstract class | 50.4 s | `engine/shorts/ep25_iface_abstract.py` | episodes/ep25_interface_vs_abstract_class/reel.mp4 | Ready (old style + safe margins) |
 | 26 | default methods and the diamond problem | 49.5 s | `engine/shorts/ep26_diamond.py` | episodes/ep26_default_methods_diamond/reel.mp4 | Ready (old style + safe margins) |
+| 27 | Functional interfaces: what a lambda really is | 50.0 s (voice atempo 1.048) | `engine/shorts/ep27_lambda.py` | episodes/ep27_functional_interfaces_lambda/reel.mp4 | Ready (old style + safe margins) |
 
 ## Topic backlog (order set by John, 1 Dec 2026 — database topics come last)
 
@@ -884,6 +885,39 @@ In Java, this class doesn't compile. Two interfaces, one method name. Welcome to
 #java #javaprogramming #javadeveloper #oops #interface #defaultmethods #diamondproblem #java8 #javainterview #coding #programming #softwareengineer #backenddeveloper #techreels #codingreels
 ```
 
+## Ep 27 — Functional interfaces: what a lambda really is
+- **Look:** old style + safe margins · **Length:** 50.0 s · **Module:** `engine/shorts/ep27_lambda.py`
+- Real data (JDK 21): javac creates Discount.class, Lam$1.class, Lam.class (no lambda class file); output "anon: 90 class = Lam$1", "lambda: 90 class = Lam$$Lambda/0x00007fbcfc000400"; javap -p → "private static int lambda$main$0(int);"; bad/Discount.java → "Unexpected @FunctionalInterface annotation … multiple non-overriding abstract methods found in interface Discount".
+
+**Script (Om, eleven_v4):**
+In Java, a lambda is not an anonymous class. Same code, same result, but look at the class name.
+A functional interface has exactly one abstract method. Discount: apply, taking a price.
+Write it as an anonymous class, and javac creates a real file: Lam dollar one dot class. get Class prints Lam dollar one.
+Now as a lambda: price arrow price minus ten. Both return ninety. But there's no class file. javap shows a private static method: lambda dollar main dollar zero. At runtime, the JVM builds a hidden class: Lam dollar dollar Lambda.
+At Functional Interface turns the rule into a compile check. Add a second abstract method, and javac says: multiple non overriding abstract methods found.
+So a lambda is a function for an interface with one abstract method. Follow for more Java in sixty seconds!
+
+**Caption:**
+```
+In Java, a lambda is NOT an anonymous class. Same code, same result, different class name. 👀
+
+🔸 A functional interface has exactly ONE abstract method: Discount.apply(int price)
+🔸 Anonymous class → javac writes a real file, Lam$1.class. getClass() prints: Lam$1
+🔸 Lambda (price -> price - 10) → both return 90, but there's no extra class file. javap -p shows: private static int lambda$main$0(int)
+🔸 At runtime the JVM builds a hidden class: Lam$$Lambda/0x00007fbcfc000400
+🔸 @FunctionalInterface makes it a compile check. Add a second abstract method → javac: "Unexpected @FunctionalInterface annotation … multiple non-overriding abstract methods found in interface Discount"
+
+✅ A lambda is a function for an interface with ONE abstract method, not a hidden anonymous class.
+
+💬 Did you know lambdas don't create .class files?
+📌 Save this for your next Java interview
+➡️ Follow @java.in60sec for Java in 60 seconds
+
+(Real javac, javap and output, JDK 21.)
+
+#java #javaprogramming #javadeveloper #lambda #functionalinterface #java8 #functionalprogramming #javainterview #coding #programming #learnjava #softwareengineer #backenddeveloper #techreels #codingreels
+```
+
 ---
 
 # Daily tracks (from 1 Dec 2026): 1 Java + 1 Java interview (≤ 30 s) + 1 Spring Boot (up to 50 s from SB 03, John 2 Dec 2026: explanations were too short)
@@ -902,6 +936,7 @@ Folders: `interview/iqNN_*`, `springboot/sbNN_*`. Spring Boot reels (John, 1 Dec
 | SB 05 | Spring Boot | @RestController vs @Controller (source: RestController.java, Spring Framework v6.2.1) | 50.0 s (voice atempo 1.08) | `engine/shorts/sb05_restcontroller.py` | Ready |
 | SB 06 | Spring Boot | application.properties vs yml + profiles (source: Spring Boot docs, Externalized Configuration) | 50.0 s (voice atempo 1.08) | `engine/shorts/sb06_config_profiles.py` | Ready |
 | SB 07 | Spring Boot | Bean scopes: singleton vs prototype (sources: Spring docs Bean Scopes; ConfigurableBeanFactory.java v6.2.1) | 50.0 s (voice atempo 1.015) | `engine/shorts/sb07_scopes.py` | Ready |
+| SB 08 | Spring Boot | @Transactional pitfalls (source: Spring docs, Using @Transactional + Rolling Back) | 50.0 s (voice atempo 1.055) | `engine/shorts/sb08_transactional.py` | Ready |
 
 **Interview backlog:** == vs equals on Integer (cache) · Why is main static? · String vs StringBuilder vs StringBuffer · Can a constructor be private? · Abstract class with a constructor?
 **Spring Boot backlog:** @Transactional pitfalls

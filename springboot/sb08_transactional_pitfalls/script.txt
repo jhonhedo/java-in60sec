@@ -1,0 +1,5 @@
+In Java Spring Boot, at Transactional can silently do nothing. Here are three pitfalls interviewers love.
+Pitfall one: self invocation. Spring's transactions work through a proxy. The docs say only external method calls coming in through the proxy are intercepted. So when place order calls this dot save in the same class, there is no transaction.
+Pitfall two: checked exceptions. By default, any runtime exception or error triggers rollback, and any checked exception does not. Throw an IO exception, and the data is committed. Fix it with rollback for.
+Pitfall three: private methods. A private method can't be overridden, so the proxy can't intercept it. Keep transactional methods public.
+Interview answer: transactions are proxy based. Call through the proxy, keep methods public, and set rollback for when you throw checked exceptions. Follow for more Java in sixty seconds!

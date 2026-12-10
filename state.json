@@ -1,7 +1,6 @@
 {
-  "next_episode": 27,
+  "next_episode": 28,
   "backlog": [
-    "Functional interfaces: what a lambda really is",
     "Comparator.comparing().thenComparing()",
     "Pass-by-value: Java never passes by reference",
     "Overloading vs overriding: which method runs?",
@@ -101,7 +100,7 @@
     ]
   },
   "springboot": {
-    "next": 8,
+    "next": 9,
     "done": [
       "@SpringBootApplication = 3 annotations",
       "How Spring Boot starts (SpringApplication.run)",
@@ -109,11 +108,10 @@
       "@Autowired: field vs constructor injection",
       "@RestController vs @Controller",
       "application.properties vs yml + profiles",
-      "Bean scopes: singleton vs prototype"
-    ],
-    "backlog": [
+      "Bean scopes: singleton vs prototype",
       "@Transactional pitfalls"
     ],
+    "backlog": [],
     "style": "No running code: explain how it works + interview answer; cite real Spring source/docs",
     "length": "up to 50 s (from SB 03)"
   }

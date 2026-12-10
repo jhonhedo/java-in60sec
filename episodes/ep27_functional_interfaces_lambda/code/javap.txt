@@ -1,0 +1,6 @@
+Compiled from "Lam.java"
+public class Lam {
+  public Lam();
+  public static void main(java.lang.String[]);
+  private static int lambda$main$0(int);
+}
