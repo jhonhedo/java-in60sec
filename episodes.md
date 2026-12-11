@@ -31,6 +31,7 @@
 | 25 | Interface vs abstract class | 50.4 s | `engine/shorts/ep25_iface_abstract.py` | episodes/ep25_interface_vs_abstract_class/reel.mp4 | Ready (old style + safe margins) |
 | 26 | default methods and the diamond problem | 49.5 s | `engine/shorts/ep26_diamond.py` | episodes/ep26_default_methods_diamond/reel.mp4 | Ready (old style + safe margins) |
 | 27 | Functional interfaces: what a lambda really is | 50.0 s (voice atempo 1.048) | `engine/shorts/ep27_lambda.py` | episodes/ep27_functional_interfaces_lambda/reel.mp4 | Ready (old style + safe margins) |
+| 28 | Comparator.comparing().thenComparing() | 43.0 s | `engine/shorts/ep28_comparator.py` | episodes/ep28_comparator_thencomparing/reel.mp4 | Ready (old style + safe margins) |
 
 ## Topic backlog (order set by John, 1 Dec 2026 — database topics come last)
 
@@ -918,6 +919,38 @@ In Java, a lambda is NOT an anonymous class. Same code, same result, different c
 #java #javaprogramming #javadeveloper #lambda #functionalinterface #java8 #functionalprogramming #javainterview #coding #programming #learnjava #softwareengineer #backenddeveloper #techreels #codingreels
 ```
 
+## Ep 28 — Comparator.comparing().thenComparing()
+- **Look:** old style + safe margins · **Length:** 43.0 s · **Module:** `engine/shorts/ep28_comparator.py`
+- Real data (Sort.java, JDK 21): thenComparing(salary, reverseOrder()) → HR 70 Asha, HR 40 Meera, IT 90 Kiran, IT 50 Ravi; .reversed() on chain → IT 90 Kiran, IT 50 Ravi, HR 70 Asha, HR 40 Meera; null dept → NullPointerException; nullsLast → Dev is last.
+
+**Script (Om, eleven_v4):**
+In Java, I added dot reversed to my comparator, and it flipped the wrong thing. Here's how sorting chains really work.
+Comparator dot comparing takes a key: department. Then comparing adds a tie breaker: salary, in reverse order. Result: HR first, and inside each department, the highest salary first.
+Now move the reverse to the end: comparing department, then comparing salary, dot reversed. Reversed flips the whole chain. IT comes first now, not just the salaries.
+One more trap: a null department throws a null pointer exception. Wrap the key with nulls last, and Dev moves to the end.
+Rule: reverse one key inside then comparing, not the whole chain. Follow for more Java in sixty seconds!
+
+**Caption:**
+```
+In Java, I added .reversed() to my comparator and it flipped the WRONG thing. Here's how sorting chains really work. 🔀
+
+🔸 comparing(Emp::dept).thenComparing(Emp::salary, reverseOrder()) → dept first, then highest salary first:
+   HR 70 Asha · HR 40 Meera · IT 90 Kiran · IT 50 Ravi
+🔸 comparing(Emp::dept).thenComparing(Emp::salary).reversed() → .reversed() flips the WHOLE chain:
+   IT 90 Kiran · IT 50 Ravi · HR 70 Asha · HR 40 Meera
+🔸 Trap 2: a null dept → NullPointerException. Fix: comparing(Emp::dept, nullsLast(naturalOrder())) → Dev is last
+
+✅ Reverse one key inside thenComparing, not the whole chain.
+
+💬 Have you been bitten by .reversed()?
+📌 Save this for your next Java interview
+➡️ Follow @java.in60sec for Java in 60 seconds
+
+(Real output, JDK 21.)
+
+#java #javaprogramming #javadeveloper #comparator #sorting #java8 #javastreams #javainterview #coding #programming #learnjava #softwareengineer #backenddeveloper #techreels #codingreels
+```
+
 ---
 
 # Daily tracks (from 1 Dec 2026): 1 Java + 1 Java interview (≤ 30 s) + 1 Spring Boot (up to 50 s from SB 03, John 2 Dec 2026: explanations were too short)
@@ -937,6 +970,7 @@ Folders: `interview/iqNN_*`, `springboot/sbNN_*`. Spring Boot reels (John, 1 Dec
 | SB 06 | Spring Boot | application.properties vs yml + profiles (source: Spring Boot docs, Externalized Configuration) | 50.0 s (voice atempo 1.08) | `engine/shorts/sb06_config_profiles.py` | Ready |
 | SB 07 | Spring Boot | Bean scopes: singleton vs prototype (sources: Spring docs Bean Scopes; ConfigurableBeanFactory.java v6.2.1) | 50.0 s (voice atempo 1.015) | `engine/shorts/sb07_scopes.py` | Ready |
 | SB 08 | Spring Boot | @Transactional pitfalls (source: Spring docs, Using @Transactional + Rolling Back) | 50.0 s (voice atempo 1.055) | `engine/shorts/sb08_transactional.py` | Ready |
+| SB 09 | Spring Boot | @ControllerAdvice: global exception handling (sources: Spring docs Controller Advice; RestControllerAdvice.java v6.2.1) | 48.0 s | `engine/shorts/sb09_controller_advice.py` | Ready |
 
 **Interview backlog:** == vs equals on Integer (cache) · Why is main static? · String vs StringBuilder vs StringBuffer · Can a constructor be private? · Abstract class with a constructor?
 **Spring Boot backlog:** @Transactional pitfalls

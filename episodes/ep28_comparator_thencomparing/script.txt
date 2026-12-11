@@ -1,0 +1,5 @@
+In Java, I added dot reversed to my comparator, and it flipped the wrong thing. Here's how sorting chains really work.
+Comparator dot comparing takes a key: department. Then comparing adds a tie breaker: salary, in reverse order. Result: HR first, and inside each department, the highest salary first.
+Now move the reverse to the end: comparing department, then comparing salary, dot reversed. Reversed flips the whole chain. IT comes first now, not just the salaries.
+One more trap: a null department throws a null pointer exception. Wrap the key with nulls last, and Dev moves to the end.
+Rule: reverse one key inside then comparing, not the whole chain. Follow for more Java in sixty seconds!

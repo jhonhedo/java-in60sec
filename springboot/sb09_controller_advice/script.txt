@@ -1,0 +1,5 @@
+In Java Spring Boot, do you have try catch blocks in every controller? There's a better way: at Controller Advice.
+An at Exception Handler method inside a controller only handles that controller. The Spring docs say: declare it in an at Controller Advice class, and it applies to any controller.
+So you write one class. At Rest Controller Advice, with an at Exception Handler for User Not Found Exception, that returns a four oh four with a clean JSON body. Every controller now just throws.
+And at Rest Controller Advice is the same trick as at Rest Controller. Open the source: it's at Controller Advice plus at Response Body.
+Interview answer: at Exception Handler handles the error, at Controller Advice makes it global, and at Rest Controller Advice returns JSON. Follow for more Java in sixty seconds!

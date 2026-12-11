@@ -1,0 +1,12 @@
+dept, then salary high-first:
+  HR 70 Asha
+  HR 40 Meera
+  IT 90 Kiran
+  IT 50 Ravi
+.reversed() at the end:
+  IT 90 Kiran
+  IT 50 Ravi
+  HR 70 Asha
+  HR 40 Meera
+null dept: NullPointerException
+nullsLast: Dev is last

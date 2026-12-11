@@ -1,7 +1,6 @@
 {
-  "next_episode": 28,
+  "next_episode": 29,
   "backlog": [
-    "Comparator.comparing().thenComparing()",
     "Pass-by-value: Java never passes by reference",
     "Overloading vs overriding: which method runs?",
     "Composition over inheritance",
@@ -100,7 +99,7 @@
     ]
   },
   "springboot": {
-    "next": 9,
+    "next": 10,
     "done": [
       "@SpringBootApplication = 3 annotations",
       "How Spring Boot starts (SpringApplication.run)",
@@ -109,10 +108,17 @@
       "@RestController vs @Controller",
       "application.properties vs yml + profiles",
       "Bean scopes: singleton vs prototype",
-      "@Transactional pitfalls"
+      "@Transactional pitfalls",
+      "@ControllerAdvice: global exception handling"
     ],
-    "backlog": [],
+    "backlog": [
+      "@ConfigurationProperties vs @Value",
+      "Spring Boot Actuator",
+      "@Async",
+      "Filters vs interceptors"
+    ],
     "style": "No running code: explain how it works + interview answer; cite real Spring source/docs",
-    "length": "up to 50 s (from SB 03)"
+    "length": "up to 50 s (from SB 03)",
+    "backlog_note": "Suggested by Claude on 2026-12-10 after the list ran out; John has not confirmed these yet."
   }
 }
