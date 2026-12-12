@@ -1,0 +1,4 @@
+int after addInt:   5
+cup after fill:     500
+cup after replace:  500
+string after concat: hi

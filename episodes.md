@@ -32,6 +32,7 @@
 | 26 | default methods and the diamond problem | 49.5 s | `engine/shorts/ep26_diamond.py` | episodes/ep26_default_methods_diamond/reel.mp4 | Ready (old style + safe margins) |
 | 27 | Functional interfaces: what a lambda really is | 50.0 s (voice atempo 1.048) | `engine/shorts/ep27_lambda.py` | episodes/ep27_functional_interfaces_lambda/reel.mp4 | Ready (old style + safe margins) |
 | 28 | Comparator.comparing().thenComparing() | 43.0 s | `engine/shorts/ep28_comparator.py` | episodes/ep28_comparator_thencomparing/reel.mp4 | Ready (old style + safe margins) |
+| 29 | Pass-by-value: Java never passes by reference | 47.0 s | `engine/shorts/ep29_pass_by_value.py` | episodes/ep29_pass_by_value/reel.mp4 | Ready (old style + safe margins) |
 
 ## Topic backlog (order set by John, 1 Dec 2026 — database topics come last)
 
@@ -951,6 +952,40 @@ In Java, I added .reversed() to my comparator and it flipped the WRONG thing. He
 #java #javaprogramming #javadeveloper #comparator #sorting #java8 #javastreams #javainterview #coding #programming #learnjava #softwareengineer #backenddeveloper #techreels #codingreels
 ```
 
+## Ep 29 — Pass-by-value: Java never passes by reference
+- **Look:** old style + safe margins · **Length:** 47.0 s · **Module:** `engine/shorts/ep29_pass_by_value.py`
+- Script approved by John before voicing (12 Dec 2026).
+- Real data (Pass.java, JDK 21): "int after addInt: 5", "cup after fill: 500", "cup after replace: 500", "string after concat: hi".
+
+**Script (Om, eleven_v4):**
+In Java, this method changed my object, but it couldn't replace it. If Java passed by reference, both would work.
+Java always passes by value. For an int, the value is the number. addInt adds ten to its copy. Back in main: still five.
+For an object, the value is the reference, a copy of the address. fill uses that copy to reach the same Cup and set five hundred. main sees five hundred.
+But replace points its copy at a new Cup of nine ninety nine. main's variable never moves. Still five hundred.
+Strings look like pass by reference too, but they're immutable. concat returns a new string, and s is still hi.
+Interview answer: Java passes a copy of the value. For objects, that value is a reference. Follow for more Java in sixty seconds!
+
+**Caption:**
+```
+In Java, this method changed my object but couldn't replace it. If Java passed by reference, both would work. 🤯
+
+🔸 Java ALWAYS passes by value
+🔸 int: addInt(n) adds 10 to its copy → back in main: int after addInt: 5
+🔸 Object: the value is the reference (a copy of the address). fill(cup) reaches the same Cup → cup after fill: 500
+🔸 replace(cup) points its copy at new Cup(999) → main's variable never moves → cup after replace: 500
+🔸 Strings aren't "by reference" either, they're immutable: s.concat("!") returns a new String → string after concat: hi
+
+✅ Interview answer: Java passes a copy of the value. For objects, that value is a reference.
+
+💬 Did you get this one right in your interview?
+📌 Save this for your next Java interview
+➡️ Follow @java.in60sec for Java in 60 seconds
+
+(Real output, JDK 21.)
+
+#java #javaprogramming #javadeveloper #passbyvalue #javabasics #javainterview #javainterviewquestions #coding #programming #learnjava #softwareengineer #backenddeveloper #techreels #codingreels
+```
+
 ---
 
 # Daily tracks (from 1 Dec 2026): 1 Java + 1 Java interview (≤ 30 s) + 1 Spring Boot (up to 50 s from SB 03, John 2 Dec 2026: explanations were too short)
@@ -971,6 +1006,7 @@ Folders: `interview/iqNN_*`, `springboot/sbNN_*`. Spring Boot reels (John, 1 Dec
 | SB 07 | Spring Boot | Bean scopes: singleton vs prototype (sources: Spring docs Bean Scopes; ConfigurableBeanFactory.java v6.2.1) | 50.0 s (voice atempo 1.015) | `engine/shorts/sb07_scopes.py` | Ready |
 | SB 08 | Spring Boot | @Transactional pitfalls (source: Spring docs, Using @Transactional + Rolling Back) | 50.0 s (voice atempo 1.055) | `engine/shorts/sb08_transactional.py` | Ready |
 | SB 09 | Spring Boot | @ControllerAdvice: global exception handling (sources: Spring docs Controller Advice; RestControllerAdvice.java v6.2.1) | 48.0 s | `engine/shorts/sb09_controller_advice.py` | Ready |
+| SB 10 | Spring Boot | @ConfigurationProperties vs @Value (source: Spring Boot docs, Externalized Configuration) | 50.0 s (voice atempo 1.064) | `engine/shorts/sb10_config_props.py` | Ready |
 
 **Interview backlog:** == vs equals on Integer (cache) · Why is main static? · String vs StringBuilder vs StringBuffer · Can a constructor be private? · Abstract class with a constructor?
 **Spring Boot backlog:** @Transactional pitfalls

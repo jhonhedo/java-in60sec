@@ -1,0 +1,6 @@
+In Java, this method changed my object, but it couldn't replace it. If Java passed by reference, both would work.
+Java always passes by value. For an int, the value is the number. addInt adds ten to its copy. Back in main: still five.
+For an object, the value is the reference, a copy of the address. fill uses that copy to reach the same Cup and set five hundred. main sees five hundred.
+But replace points its copy at a new Cup of nine ninety nine. main's variable never moves. Still five hundred.
+Strings look like pass by reference too, but they're immutable. concat returns a new string, and s is still hi.
+Interview answer: Java passes a copy of the value. For objects, that value is a reference. Follow for more Java in sixty seconds!

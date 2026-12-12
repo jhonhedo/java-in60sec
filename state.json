@@ -1,7 +1,6 @@
 {
-  "next_episode": 29,
+  "next_episode": 30,
   "backlog": [
-    "Pass-by-value: Java never passes by reference",
     "Overloading vs overriding: which method runs?",
     "Composition over inheritance",
     "Encapsulation: why fields should be private",
@@ -99,7 +98,7 @@
     ]
   },
   "springboot": {
-    "next": 10,
+    "next": 11,
     "done": [
       "@SpringBootApplication = 3 annotations",
       "How Spring Boot starts (SpringApplication.run)",
@@ -109,10 +108,10 @@
       "application.properties vs yml + profiles",
       "Bean scopes: singleton vs prototype",
       "@Transactional pitfalls",
-      "@ControllerAdvice: global exception handling"
+      "@ControllerAdvice: global exception handling",
+      "@ConfigurationProperties vs @Value"
     ],
     "backlog": [
-      "@ConfigurationProperties vs @Value",
       "Spring Boot Actuator",
       "@Async",
       "Filters vs interceptors"

@@ -1,0 +1,6 @@
+In Java Spring Boot, at Value or at Configuration Properties? Both read your config. Only one scales.
+At Value injects one key at a time: at Value, dollar brace app dot mail dot host. Ten keys means ten annotations, spread across your classes.
+At Configuration Properties binds a whole prefix to one class. Prefix app dot mail, with fields host, port and from. Typed, grouped, and you can add validation.
+The Spring Boot docs compare them. Relaxed binding: Configuration Properties yes, Value limited. Metadata support: yes versus no. SpEL expressions: only at Value.
+And their advice: for your own components, group the keys in a class annotated with at Configuration Properties.
+Interview answer: at Value for a single key or a SpEL expression. At Configuration Properties for a group of related settings. Follow for more Java in sixty seconds!
