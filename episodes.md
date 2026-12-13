@@ -1077,3 +1077,10 @@ Folders: `interview/iqNN_*`, `springboot/sbNN_*`. Spring Boot reels (John, 1 Dec
 ```
 
 **Code link:** https://github.com/jhonhedo/java-in60sec/tree/main/L1-hashmap
+
+
+# Bonus reels
+
+| # | Topic | Length | Module | File | Status |
+|---|---|---|---|---|---|
+| GH 01 | GitHub URL tricks: gitdiagram (+ /video), gitingest, deepwiki, press "." for github.dev | 52.0 s | `engine/shorts/gh01_url_tricks.py` | bonus/gh01_github_url_tricks/reel.mp4 | Ready (script approved by John, 14 Dec 2026) |

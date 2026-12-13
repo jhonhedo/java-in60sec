@@ -1,0 +1,7 @@
+Stuck in a huge Java repo on GitHub? Don't read it. Change one word in the URL.
+One: replace hub with diagram. github dot com becomes gitdiagram dot com, and you get an interactive architecture diagram of the whole repo. Every box links to its source file.
+Two: add slash video to that diagram link, and you get a one minute narrated explainer of the repo.
+Three: replace hub with ingest. gitingest dot com turns the entire repo into one text file you can paste into ChatGPT or Claude.
+Four: replace github with deepwiki. You get AI written docs for the repo, and you can chat with it.
+Bonus: on any repo page, press the dot key. A full VS Code editor opens right in your browser.
+Save this for your next open source repo. Follow for more Java in sixty seconds!
