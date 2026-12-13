@@ -1,7 +1,6 @@
 {
-  "next_episode": 30,
+  "next_episode": 31,
   "backlog": [
-    "Overloading vs overriding: which method runs?",
     "Composition over inheritance",
     "Encapsulation: why fields should be private",
     "Records in Java",
@@ -98,7 +97,7 @@
     ]
   },
   "springboot": {
-    "next": 11,
+    "next": 12,
     "done": [
       "@SpringBootApplication = 3 annotations",
       "How Spring Boot starts (SpringApplication.run)",
@@ -109,10 +108,10 @@
       "Bean scopes: singleton vs prototype",
       "@Transactional pitfalls",
       "@ControllerAdvice: global exception handling",
-      "@ConfigurationProperties vs @Value"
+      "@ConfigurationProperties vs @Value",
+      "Spring Boot Actuator"
     ],
     "backlog": [
-      "Spring Boot Actuator",
       "@Async",
       "Filters vs interceptors"
     ],

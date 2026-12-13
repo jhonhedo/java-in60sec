@@ -1,0 +1,3 @@
+a.sound():   woof
+describe(a): describe(Animal)
+describe((Dog) a): describe(Dog)

@@ -1,0 +1,6 @@
+In Java Spring Boot, one dependency gives your app health checks and metrics for free. It's called Actuator.
+Add spring boot starter actuator, and you get endpoints under slash actuator. Slash actuator slash health reports whether your app is up, for load balancers and monitoring tools.
+But you won't see the others yet. The docs say: by default, only the health endpoint is exposed over HTTP.
+To expose more, set management dot endpoints dot web dot exposure dot include. For example, health, info and metrics. A star exposes everything.
+Careful. The docs warn that endpoints may contain sensitive information. Env and beans reveal your config, so secure them, for example with Spring Security.
+Interview answer: Actuator adds production endpoints, only health is exposed by default, and you choose the rest with exposure include. Follow for more Java in sixty seconds!

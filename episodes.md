@@ -33,6 +33,7 @@
 | 27 | Functional interfaces: what a lambda really is | 50.0 s (voice atempo 1.048) | `engine/shorts/ep27_lambda.py` | episodes/ep27_functional_interfaces_lambda/reel.mp4 | Ready (old style + safe margins) |
 | 28 | Comparator.comparing().thenComparing() | 43.0 s | `engine/shorts/ep28_comparator.py` | episodes/ep28_comparator_thencomparing/reel.mp4 | Ready (old style + safe margins) |
 | 29 | Pass-by-value: Java never passes by reference | 47.0 s | `engine/shorts/ep29_pass_by_value.py` | episodes/ep29_pass_by_value/reel.mp4 | Ready (old style + safe margins) |
+| 30 | Overloading vs overriding: which method runs? | 42.0 s | `engine/shorts/ep30_overload_override.py` | episodes/ep30_overloading_vs_overriding/reel.mp4 | Ready (old style + safe margins) |
 
 ## Topic backlog (order set by John, 1 Dec 2026 — database topics come last)
 
@@ -986,6 +987,39 @@ In Java, this method changed my object but couldn't replace it. If Java passed b
 #java #javaprogramming #javadeveloper #passbyvalue #javabasics #javainterview #javainterviewquestions #coding #programming #learnjava #softwareengineer #backenddeveloper #techreels #codingreels
 ```
 
+## Ep 30 — Overloading vs overriding: which method runs?
+- **Look:** old style + safe margins · **Length:** 42.0 s · **Module:** `engine/shorts/ep30_overload_override.py`
+- Real data (Which.java, JDK 21): "a.sound(): woof", "describe(a): describe(Animal)", "describe((Dog) a): describe(Dog)".
+
+**Script (Om, eleven_v4):**
+In Java, one object, two calls. One acted like a Dog. The other acted like an Animal.
+Animal a equals new Dog. Dog overrides sound. Call a dot sound, and you get woof. Overriding is decided at runtime, by the real object.
+Now two overloaded methods: describe Animal, and describe Dog. Call describe a. The output is describe Animal, not Dog.
+Overloading is decided at compile time, by the declared type. javac only sees Animal.
+Cast it, describe of Dog a, and now the Dog version runs.
+Rule: overriding follows the object. Overloading follows the variable type. Follow for more Java in sixty seconds!
+
+**Caption:**
+```
+In Java, one object, two calls. One acted like a Dog, the other like an Animal. 🐶
+
+🔸 Animal a = new Dog(); Dog overrides sound() → a.sound(): woof
+🔸 Overriding is decided at RUNTIME, by the real object
+🔸 Overloads describe(Animal) and describe(Dog) → describe(a): describe(Animal), not Dog
+🔸 Overloading is decided at COMPILE TIME, by the declared type. javac only sees "Animal a"
+🔸 Cast it: describe((Dog) a) → describe(Dog)
+
+✅ Overriding follows the object. Overloading follows the variable type.
+
+💬 Did you guess describe(Animal)?
+📌 Save this for your next Java interview
+➡️ Follow @java.in60sec for Java in 60 seconds
+
+(Real output, JDK 21.)
+
+#java #javaprogramming #javadeveloper #oops #polymorphism #overloading #overriding #javainterview #javainterviewquestions #coding #programming #learnjava #softwareengineer #techreels #codingreels
+```
+
 ---
 
 # Daily tracks (from 1 Dec 2026): 1 Java + 1 Java interview (≤ 30 s) + 1 Spring Boot (up to 50 s from SB 03, John 2 Dec 2026: explanations were too short)
@@ -1007,6 +1041,7 @@ Folders: `interview/iqNN_*`, `springboot/sbNN_*`. Spring Boot reels (John, 1 Dec
 | SB 08 | Spring Boot | @Transactional pitfalls (source: Spring docs, Using @Transactional + Rolling Back) | 50.0 s (voice atempo 1.055) | `engine/shorts/sb08_transactional.py` | Ready |
 | SB 09 | Spring Boot | @ControllerAdvice: global exception handling (sources: Spring docs Controller Advice; RestControllerAdvice.java v6.2.1) | 48.0 s | `engine/shorts/sb09_controller_advice.py` | Ready |
 | SB 10 | Spring Boot | @ConfigurationProperties vs @Value (source: Spring Boot docs, Externalized Configuration) | 50.0 s (voice atempo 1.064) | `engine/shorts/sb10_config_props.py` | Ready |
+| SB 11 | Spring Boot | Spring Boot Actuator (source: Spring Boot docs, Actuator Endpoints) | 50.0 s (voice atempo 1.065) | `engine/shorts/sb11_actuator.py` | Ready |
 
 **Interview backlog:** == vs equals on Integer (cache) · Why is main static? · String vs StringBuilder vs StringBuffer · Can a constructor be private? · Abstract class with a constructor?
 **Spring Boot backlog:** @Transactional pitfalls

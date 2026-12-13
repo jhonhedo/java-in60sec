@@ -1,0 +1,6 @@
+In Java, one object, two calls. One acted like a Dog. The other acted like an Animal.
+Animal a equals new Dog. Dog overrides sound. Call a dot sound, and you get woof. Overriding is decided at runtime, by the real object.
+Now two overloaded methods: describe Animal, and describe Dog. Call describe a. The output is describe Animal, not Dog.
+Overloading is decided at compile time, by the declared type. javac only sees Animal.
+Cast it, describe of Dog a, and now the Dog version runs.
+Rule: overriding follows the object. Overloading follows the variable type. Follow for more Java in sixty seconds!
