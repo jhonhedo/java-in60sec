@@ -1,0 +1,6 @@
+Java Encapsulation: your field is public, and anyone can set the balance to minus one million. I just did.
+Open Account has a public balance. One line from outside: balance equals minus one million. Real output: minus one million. No check, no error.
+Now make it private. The same line doesn't even compile. javac says: balance has private access in Account.
+The only way in is through methods you control. Withdraw thirty: balance is seventy. Withdraw one million: rejected, invalid amount. Balance stays seventy.
+That's encapsulation: hide the data, expose behaviour, and validate every change.
+Rule: fields private, methods decide what's allowed. Follow for more Java in sixty seconds!

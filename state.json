@@ -1,7 +1,6 @@
 {
-  "next_episode": 32,
+  "next_episode": 33,
   "backlog": [
-    "Encapsulation: why fields should be private",
     "Records in Java",
     "Sealed classes",
     "Pattern matching for switch",
@@ -118,5 +117,6 @@
     "length": "up to 50 s (from SB 03)",
     "backlog_note": "Suggested by Claude on 2026-12-10 after the list ran out; John has not confirmed these yet."
   },
-  "java_hook_rule": "Java reel hooks start with 'Java <Topic name>' (e.g. 'Java Streams:', 'Java OOPs:', 'Java Polymorphism:'), then the hook line. Set by John 14 Dec 2026, from Ep 32 on."
+  "java_hook_rule": "Java reel hooks start with 'Java <Topic name>' (e.g. 'Java Streams:', 'Java OOPs:', 'Java Polymorphism:'), then the hook line. Set by John 14 Dec 2026, from Ep 32 on.",
+  "java_layout_rule": "OOP/Java reels: code editor on TOP, a real-world analogy visual BELOW (e.g. encapsulation = open cash box vs locked safe + ATM). Set by John 14 Dec 2026."
 }

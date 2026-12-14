@@ -35,6 +35,7 @@
 | 29 | Pass-by-value: Java never passes by reference | 47.0 s | `engine/shorts/ep29_pass_by_value.py` | episodes/ep29_pass_by_value/reel.mp4 | Ready (old style + safe margins) |
 | 30 | Overloading vs overriding: which method runs? | 42.0 s | `engine/shorts/ep30_overload_override.py` | episodes/ep30_overloading_vs_overriding/reel.mp4 | Ready (old style + safe margins) |
 | 31 | Composition over inheritance | 43.0 s | `engine/shorts/ep31_composition.py` | episodes/ep31_composition_over_inheritance/reel.mp4 | Ready (old style + safe margins) |
+| 32 | Java Encapsulation: why fields should be private | 45.0 s | `engine/shorts/ep32_encapsulation.py` | episodes/ep32_encapsulation/reel.mp4 | Ready — first with 'Java <Topic>:' hook + code-top / real-visual-bottom layout. Post 15 Dec. |
 
 ## Topic backlog (order set by John, 1 Dec 2026 — database topics come last)
 
@@ -1051,6 +1052,38 @@ In Java, I added 3 items to my set and my counter said 6. Inheritance did that. 
 (Real output, JDK 21, same in 3 runs.)
 
 #java #javaprogramming #javadeveloper #oops #composition #inheritance #designprinciples #effectivejava #javainterview #coding #programming #softwareengineer #backenddeveloper #techreels #codingreels
+```
+
+## Ep 32 — Java Encapsulation
+- **Look:** code editor on top, real-world visual below (cash box / locked safe / ATM / capsule) · **Length:** 45.0 s · **Module:** `engine/shorts/ep32_encapsulation.py`
+- Real data (JDK 21): "public field: balance = -1000000", "private field: balance = 70", "rejected: invalid amount: 1000000"; Hack.java → "error: balance has private access in Account".
+
+**Script (Om, eleven_v4):**
+Java Encapsulation: your field is public, and anyone can set the balance to minus one million. I just did.
+Open Account has a public balance. One line from outside: balance equals minus one million. Real output: minus one million. No check, no error.
+Now make it private. The same line doesn't even compile. javac says: balance has private access in Account.
+The only way in is through methods you control. Withdraw thirty: balance is seventy. Withdraw one million: rejected, invalid amount. Balance stays seventy.
+That's encapsulation: hide the data, expose behaviour, and validate every change.
+Rule: fields private, methods decide what's allowed. Follow for more Java in sixty seconds!
+
+**Caption:**
+```
+Java Encapsulation: your field is public, and anyone can set the balance to -1,000,000. I just did. 💸
+
+🔸 public field = an open cash box. open.balance = -1_000_000 from outside → real output: balance = -1000000. No check, no error
+🔸 private field = a locked safe. The same line doesn't even compile → javac: "balance has private access in Account"
+🔸 Methods = the ATM in front of the safe. withdraw(30) → balance = 70. withdraw(1_000_000) → rejected: invalid amount. Balance stays 70
+🔸 Encapsulation = hide the data, expose behaviour, validate every change
+
+✅ Fields private, methods decide what's allowed.
+
+💬 Still writing public fields anywhere?
+📌 Save this for your next Java interview
+➡️ Follow @java.in60sec for Java in 60 seconds
+
+(Real output and javac error, JDK 21.)
+
+#java #javaprogramming #javadeveloper #oops #encapsulation #javabasics #javainterview #javainterviewquestions #coding #programming #learnjava #softwareengineer #backenddeveloper #techreels #codingreels
 ```
 
 ---

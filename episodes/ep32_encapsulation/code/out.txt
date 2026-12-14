@@ -1,0 +1,4 @@
+public field:  balance = -1000000
+private field: balance = 70
+rejected: invalid amount: 1000000
+private field: balance = 70
