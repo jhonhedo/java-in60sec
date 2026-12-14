@@ -34,6 +34,7 @@
 | 28 | Comparator.comparing().thenComparing() | 43.0 s | `engine/shorts/ep28_comparator.py` | episodes/ep28_comparator_thencomparing/reel.mp4 | Ready (old style + safe margins) |
 | 29 | Pass-by-value: Java never passes by reference | 47.0 s | `engine/shorts/ep29_pass_by_value.py` | episodes/ep29_pass_by_value/reel.mp4 | Ready (old style + safe margins) |
 | 30 | Overloading vs overriding: which method runs? | 42.0 s | `engine/shorts/ep30_overload_override.py` | episodes/ep30_overloading_vs_overriding/reel.mp4 | Ready (old style + safe margins) |
+| 31 | Composition over inheritance | 43.0 s | `engine/shorts/ep31_composition.py` | episodes/ep31_composition_over_inheritance/reel.mp4 | Ready (old style + safe margins) |
 
 ## Topic backlog (order set by John, 1 Dec 2026 — database topics come last)
 
@@ -1020,6 +1021,38 @@ In Java, one object, two calls. One acted like a Dog, the other like an Animal. 
 #java #javaprogramming #javadeveloper #oops #polymorphism #overloading #overriding #javainterview #javainterviewquestions #coding #programming #learnjava #softwareengineer #techreels #codingreels
 ```
 
+## Ep 31 — Composition over inheritance
+- **Look:** old style + safe margins · **Length:** 43.0 s · **Module:** `engine/shorts/ep31_composition.py`
+- Real data (Counting.java, JDK 21, 3 runs identical): "inheritance: added = 6", "composition: added = 3".
+
+**Script (Om, eleven_v4):**
+In Java, I added three items to my set, and my counter said six. Inheritance did that.
+Counting Set extends Hash Set. It overrides add to count one, and add All to count the whole collection.
+Add three items with add All. Real output: added equals six.
+Why? Hash Set's add All calls add for every item, a detail of the parent class you never wrote. Each item was counted twice.
+Composition fixes it. Don't extend the set. Keep a private Set field, and forward calls to it. Same three items: added equals three.
+Rule: extend only for a true is a relationship. To reuse code, wrap it instead. Follow for more Java in sixty seconds!
+
+**Caption:**
+```
+In Java, I added 3 items to my set and my counter said 6. Inheritance did that. 😬
+
+🔸 CountingSet extends HashSet, overriding add() to count +1 and addAll() to count c.size()
+🔸 s.addAll(List.of("a", "b", "c")) → real output: inheritance: added = 6
+🔸 Why? HashSet's addAll calls add() for every item, a detail of the parent class you never wrote. Every item was counted twice
+🔸 Composition fixes it: don't extend, keep a private Set field and forward calls to it → composition: added = 3
+
+✅ Extend only for a true "is-a" relationship. To reuse code, wrap it instead.
+
+💬 Have you been bitten by a parent class's hidden behaviour?
+📌 Save this for your next Java interview
+➡️ Follow @java.in60sec for Java in 60 seconds
+
+(Real output, JDK 21, same in 3 runs.)
+
+#java #javaprogramming #javadeveloper #oops #composition #inheritance #designprinciples #effectivejava #javainterview #coding #programming #softwareengineer #backenddeveloper #techreels #codingreels
+```
+
 ---
 
 # Daily tracks (from 1 Dec 2026): 1 Java + 1 Java interview (≤ 30 s) + 1 Spring Boot (up to 50 s from SB 03, John 2 Dec 2026: explanations were too short)
@@ -1042,6 +1075,7 @@ Folders: `interview/iqNN_*`, `springboot/sbNN_*`. Spring Boot reels (John, 1 Dec
 | SB 09 | Spring Boot | @ControllerAdvice: global exception handling (sources: Spring docs Controller Advice; RestControllerAdvice.java v6.2.1) | 48.0 s | `engine/shorts/sb09_controller_advice.py` | Ready |
 | SB 10 | Spring Boot | @ConfigurationProperties vs @Value (source: Spring Boot docs, Externalized Configuration) | 50.0 s (voice atempo 1.064) | `engine/shorts/sb10_config_props.py` | Ready |
 | SB 11 | Spring Boot | Spring Boot Actuator (source: Spring Boot docs, Actuator Endpoints) | 50.0 s (voice atempo 1.065) | `engine/shorts/sb11_actuator.py` | Ready |
+| SB 12 | Spring Boot | @Async: the 3 silent traps (source: Spring docs, Task Execution and Scheduling) | 47.0 s | `engine/shorts/sb12_async.py` | Ready |
 
 **Interview backlog:** == vs equals on Integer (cache) · Why is main static? · String vs StringBuilder vs StringBuffer · Can a constructor be private? · Abstract class with a constructor?
 **Spring Boot backlog:** @Transactional pitfalls

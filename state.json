@@ -1,7 +1,6 @@
 {
-  "next_episode": 31,
+  "next_episode": 32,
   "backlog": [
-    "Composition over inheritance",
     "Encapsulation: why fields should be private",
     "Records in Java",
     "Sealed classes",
@@ -97,7 +96,7 @@
     ]
   },
   "springboot": {
-    "next": 12,
+    "next": 13,
     "done": [
       "@SpringBootApplication = 3 annotations",
       "How Spring Boot starts (SpringApplication.run)",
@@ -109,10 +108,10 @@
       "@Transactional pitfalls",
       "@ControllerAdvice: global exception handling",
       "@ConfigurationProperties vs @Value",
-      "Spring Boot Actuator"
+      "Spring Boot Actuator",
+      "@Async"
     ],
     "backlog": [
-      "@Async",
       "Filters vs interceptors"
     ],
     "style": "No running code: explain how it works + interview answer; cite real Spring source/docs",

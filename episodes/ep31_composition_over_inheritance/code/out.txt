@@ -1,0 +1,2 @@
+inheritance: added = 6
+composition: added = 3

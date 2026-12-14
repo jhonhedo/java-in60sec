@@ -1,0 +1,6 @@
+In Java Spring Boot, at Async makes a method run in the background. But it can fail silently in three ways.
+Add at Async to a method, and the docs say the caller returns immediately, while the method runs as a task on a Spring Task Executor.
+Trap one: nothing happens until you add at Enable Async to a configuration class.
+Trap two: self invocation. The default mode is a proxy, and the docs say local calls within the same class cannot get intercepted. So this dot send email runs on the same thread.
+Trap three: the return type. Use void, or a Future such as Completable Future, if you need the result.
+Interview answer: enable it, call it from another bean, and return void or Completable Future. Follow for more Java in sixty seconds!

@@ -1,0 +1,6 @@
+In Java, I added three items to my set, and my counter said six. Inheritance did that.
+Counting Set extends Hash Set. It overrides add to count one, and add All to count the whole collection.
+Add three items with add All. Real output: added equals six.
+Why? Hash Set's add All calls add for every item, a detail of the parent class you never wrote. Each item was counted twice.
+Composition fixes it. Don't extend the set. Keep a private Set field, and forward calls to it. Same three items: added equals three.
+Rule: extend only for a true is a relationship. To reuse code, wrap it instead. Follow for more Java in sixty seconds!
