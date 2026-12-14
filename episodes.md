@@ -1117,4 +1117,4 @@ Folders: `interview/iqNN_*`, `springboot/sbNN_*`. Spring Boot reels (John, 1 Dec
 
 | # | Topic | Length | Module | File | Status |
 |---|---|---|---|---|---|
-| GH 01 | GitHub URL tricks: gitdiagram (+ /video), gitingest, deepwiki, press "." for github.dev | 52.0 s | `engine/shorts/gh01_url_tricks.py` | bonus/gh01_github_url_tricks/reel.mp4 | Ready (script approved by John, 14 Dec 2026) |
+| GH 01 | GitHub URL tricks: gitdiagram (+ /video), gitingest, deepwiki, press "." for github.dev | 52.0 s | v1 `engine/shorts/gh01_url_tricks.py` (drawn mock-ups); **v2 `engine/shorts/gh01v2_real.py` (real browser screenshots, 14 Dec 2026)** | **post bonus/gh01_github_url_tricks/reel_v2.mp4 + caption_v2.md** | Ready. Found while capturing: spring-boot has no free GitDiagram video yet (petclinic shown); gitingest spring-boot = 10,000 files / ~6.8M tokens; github.dev asks for GitHub sign-in. |
