@@ -117,5 +117,6 @@
     "style": "No running code: explain how it works + interview answer; cite real Spring source/docs",
     "length": "up to 50 s (from SB 03)",
     "backlog_note": "Suggested by Claude on 2026-12-10 after the list ran out; John has not confirmed these yet."
-  }
+  },
+  "java_hook_rule": "Java reel hooks start with 'Java <Topic name>' (e.g. 'Java Streams:', 'Java OOPs:', 'Java Polymorphism:'), then the hook line. Set by John 14 Dec 2026, from Ep 32 on."
 }
