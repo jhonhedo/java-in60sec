@@ -81,14 +81,14 @@
   "roadmap_note": "John, 1 Dec 2026: finish Streams, Interfaces, OOP, Records/new features first; database topics later.",
   "daily_plan": "3 videos/day: 1 Java (roadmap) + 1 Java interview (<=30s) + 1 Spring Boot (up to 50s, fuller explanation)",
   "interview": {
-    "next": 4,
+    "next": 5,
     "done": [
       "Can you override a static method?",
       "HashMap vs Hashtable vs ConcurrentHashMap",
-      "final / finally / finalize"
+      "final / finally / finalize",
+      "Why is main static?"
     ],
     "backlog": [
-      "Why is main static?",
       "String vs StringBuilder vs StringBuffer",
       "Can a constructor be private?",
       "Can an abstract class have a constructor?"

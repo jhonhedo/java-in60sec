@@ -1,0 +1,4 @@
+Java interview question: why is main static?
+Because the JVM calls main before any object exists. Static means it belongs to the class, so the JVM can call it without new.
+Remove static on Java twenty one, and it compiles, but java says: Main method is not static in class App.
+Answer: static lets the JVM start your program without creating an object. Follow for more Java in sixty seconds!

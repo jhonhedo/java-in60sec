@@ -1099,6 +1099,7 @@ Folders: `interview/iqNN_*`, `springboot/sbNN_*`. Spring Boot reels (John, 1 Dec
 | SB 01 | Spring Boot | @SpringBootApplication = 3 annotations | 28.5 s | `engine/shorts/sb01_springbootapp.py` | Ready |
 | SB 02 | Spring Boot | How Spring Boot actually starts (SpringApplication.run) | 52.5 s (v2, redone longer) | `engine/shorts/sb02v2_how_boot_starts.py` | Ready |
 | IQ 03 | Interview | final vs finally vs finalize | 32.0 s | `engine/shorts/iq03_final_finally.py` | Ready |
+| IQ 04 | Interview | Why is main static? (real JDK 21 error for non-static main) | 27.0 s | `engine/shorts/iq04_main_static.py` | Ready |
 | SB 03 | Spring Boot | @Component vs @Bean (source: Spring Framework v6.2.1) | 48.7 s | `engine/shorts/sb03_component_bean.py` | Ready |
 | SB 04 | Spring Boot | @Autowired: field vs constructor injection (source: Autowired.java, Spring Framework v6.2.1) | 47.0 s | `engine/shorts/sb04_injection.py` | Ready |
 | SB 05 | Spring Boot | @RestController vs @Controller (source: RestController.java, Spring Framework v6.2.1) | 50.0 s (voice atempo 1.08) | `engine/shorts/sb05_restcontroller.py` | Ready |
